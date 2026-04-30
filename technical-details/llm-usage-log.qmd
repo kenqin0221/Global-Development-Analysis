@@ -1,0 +1,104 @@
+---
+title: "LLM Usage Log"
+format: html
+---
+
+# LLM Usage Log
+
+This log summarizes when and how language-model tools were consulted during the development of the project. These tools were used primarily for drafting code examples, clarifying concepts, and improving the clarity of written sections. All analytical decisions, interpretations, and conclusions are our own.
+
+---
+
+## Phase 1: Brainstorming & Planning
+
+**Dec 5, 2025**
+
+- Looked for suggestions on potential research questions using World Bank indicators.  
+- Reviewed whether income level, region, or life expectancy would serve as reasonable target variables.  
+- Explored relevant development indicators and organized them into feature groups.  
+- Used tool-based feedback to help narrow the scope to three supervised learning tasks.
+
+---
+
+## Phase 2: Understanding the Dataset
+
+**Dec 5–6, 2025**
+
+- Reviewed explanations of World Bank variable names, region encodings, and dataset structure.  
+- Consulted short examples for checking dataset size, missing values, and data types.  
+- Clarified how standardized features should be interpreted.
+
+---
+
+## Phase 3: Data Cleaning & Preprocessing
+
+**Dec 6, 2025**
+
+- Referenced example workflows for summary statistics and basic data inspection.  
+- Confirmed scaling approaches and the reasoning behind using standardized features.  
+- Reviewed best practices for creating train–test splits in imbalanced or panel-style datasets.
+
+---
+
+## Phase 4: Unsupervised Learning
+
+**Dec 6–7, 2025**
+
+- Read explanations of PCA, t-SNE, K-Means, DBSCAN, and hierarchical clustering.  
+- Used code templates as a starting point for implementing each method.  
+- Reviewed guidance on parameter choices (e.g., t-SNE perplexity, DBSCAN eps).  
+- Referred to narrative examples when writing descriptions of clustering results.
+
+---
+
+## Phase 5: Supervised Learning
+
+**Dec 7–8, 2025**
+
+- Consulted model-building examples for logistic regression, random forests, gradient boosting, and regression approaches.  
+- Reviewed explanations of evaluation metrics such as ROC-AUC, precision/recall, macro/micro F1, RMSE, and R².  
+- Looked at plotting examples to structure ROC curves, confusion matrices, and residual plots.  
+- Reviewed advice on how to compare model performance across multiple algorithms.
+
+---
+
+## Phase 6: Writing & Documentation
+
+**Dec 8, 2025**
+
+- Consulted tools to help refine writing flow in the introduction, methods overview, and results sections.  
+- Reviewed academic-style phrasing while drafting the executive summary and final discussion.  
+- Used suggestions for consistent headings, paragraph transitions, and caption structure.  
+- Followed examples for formatting citations and footnotes.
+
+---
+
+## Phase 7: Formatting & Structure & Submission
+
+**Dec 8, 2025**
+
+- Used formatting reminders for Markdown and Quarto syntax.  
+- Applied suggestions for table layout, section hierarchy, and code-block formatting.  
+- Created this usage log based on notes recorded during the project.
+
+**Dec 9, 2025**
+
+- Deploy quarto project to GU domain and github.
+
+---
+
+## Summary of Tool Assistance
+
+Tools were consulted for:
+
+- Early-stage idea development and planning  
+- Understanding dataset structure and feature definitions  
+- Drafting code more efficiently and debugging errors  
+- Reviewing methodological concepts and evaluation metrics  
+- Improving clarity, flow, and formatting of written sections  
+- Ensuring consistent structure across the Quarto document  
+
+### Note
+
+All final modeling choices, interpretations, and conclusions represent our own reasoning. Language-model tools supported productivity and clarity but did not determine the research design or the analytical outcomes.
+

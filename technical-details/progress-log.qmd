@@ -1,0 +1,194 @@
+---
+title: "Progress log"
+---
+
+## **Team: Zizheng Wang & Ken Qin**
+
+---
+
+## **Phase 1: Project Ideation & Planning**
+
+**T: 2025-12-05**
+
+- Brainstormed different research directions with help from LLM tools.
+    
+- Sketched out ideas for three supervised learning tasks (binary, multiclass, and regression).
+    
+- Talked through which target variables (income level, region, life expectancy) made the most sense and how features should be grouped.
+    
+
+**W: 2025-12-06**
+
+- Refined the project scope based on feedback from the LLM about feasibility.
+    
+- Chose the most relevant World Bank indicators across health, education, infrastructure, environment, and economics.
+    
+- Drafted a first version of our methods section with structural guidance from the LLM.
+    
+
+---
+
+## **Phase 2: Data Acquisition & Exploration**
+
+**W: 2025-12-06**
+
+- Used LLM assistance to understand options for accessing/downloading World Bank data.
+    
+- Generated Python code for basic data checks (shape, dtypes, missing values, unique values).
+    
+- Looked up explanations of World Bank indicator codes with LLM support.
+    
+
+**Th: 2025-12-06**
+
+- Got LLM help writing EDA code to examine variable distributions.
+    
+- Created summary statistics and confirmed dataset characteristics (217 countries, 1961–2023).
+    
+- Clarified the mapping for the “region” feature.
+    
+
+---
+
+## **Phase 3: Data Cleaning & Preprocessing**
+
+**Th: 2025-12-07**
+
+- Used LLM-generated suggestions for handling missing values and imputation.
+    
+- Implemented feature scaling using StandardScaler.
+    
+- Added an 80/20 train-test split with stratification for imbalanced targets.
+    
+- Organized features into groups (health, education, infrastructure, economic, environmental, demographic).
+    
+
+**F: 2025-12-07**
+
+- Debugged data-type issues (e.g., converting `developed_binary` to int) with LLM help.
+    
+- Checked class distributions for all supervised learning targets.
+    
+- Adjusted file paths in the Quarto project using guidance from the LLM.
+    
+
+---
+
+## **Phase 4: Unsupervised Learning Implementation**
+
+**F: 2025-12-07**
+
+- Generated PCA code and examined variance explained by each component.
+    
+- Created t-SNE visualizations for nonlinear structure.
+    
+- Ran K-Means with elbow and silhouette methods for choosing k.
+    
+- Implemented DBSCAN for density-based clustering and outlier detection.
+    
+- Built a dendrogram for hierarchical clustering.
+    
+- Used the LLM for conceptual explanations of each unsupervised method.
+    
+
+---
+
+## **Phase 5: Supervised Learning Implementation**
+
+**Sa: 2025-12-08**
+
+- Wrote a full ML pipeline script covering three types of models:
+    
+    - _Binary classification_: Logistic Regression, Random Forest, Gradient Boosting
+        
+    - _Multiclass classification_: Multinomial Logistic Regression, Random Forest, Gradient Boosting
+        
+    - _Regression_: Ridge Regression, Random Forest Regressor, Gradient Boosting Regressor
+        
+- Generated evaluation code for:
+    
+    - Binary: accuracy, precision, recall, F1, ROC-AUC, ROC curves
+        
+    - Multiclass: confusion matrix, F1 variants, classification report
+        
+    - Regression: RMSE, MAE, R², parity/residual plots
+        
+- Created feature importance visualizations for the ensemble models.
+    
+- Built comparison charts summarizing model performance.
+    
+
+**Sa: 2025-12-08**
+
+- LLM clarified evaluation metrics in plain language (e.g., ROC-AUC, F1-Macro/Micro).
+    
+- Debugged visualizations (inline vs saved figures).
+    
+- Updated data paths to use relative references.
+    
+
+---
+
+## **Phase 6: Writing & Documentation**
+
+**Su: 2025-12-08**
+
+- Drafted the supervised learning introduction with LLM assistance.
+    
+- Wrote detailed research-question sections for all three supervised tasks.
+    
+- Crafted a narrative section (“The DNA of Nations”) with help improving clarity and flow.
+    
+- Summarized model performance and wrote comparisons across algorithms.
+    
+
+**Su: 2025-12-08**
+
+- Built an academic reference list and footnote format.
+    
+- Created tables for presenting results clearly.
+    
+- Wrote a one-paragraph executive summary for the entire project.
+    
+- Used AI to convert bullet points into smooth paragraphs for readability.
+    
+
+---
+
+## **Phase 7: Formatting & Structure & Submission**
+
+**M: 2025-12-08**
+
+- Cleaned and standardized Quarto formatting with LLM guidance.
+    
+- Fixed heading hierarchy and Markdown syntax.
+    
+- Inserted properly formatted code blocks.
+    
+- Wrote an LLM usage documentation page to ensure academic transparency.
+    
+- Compiled this progress log summarizing how AI tools were used throughout the project.
+
+**T: 2025-12-09**
+
+- Deploy quarto project to GU domain and github
+    
+---
+
+## **Summary of LLM Contributions**
+
+|Task Area|Type of LLM Assistance|
+|---|---|
+|**Brainstorming**|Ideas, feedback, refining scope|
+|**Data Work**|Code for exploration, cleaning, preprocessing|
+|**Unsupervised Learning**|Implementation code, method explanations, visualizations|
+|**Supervised Learning**|Full pipelines, metrics explanations, debugging|
+|**Writing**|Drafting, editing, summarizing, improving flow|
+|**Formatting**|Markdown syntax, citations, document structure|
+
+---
+
+## **Attestation**
+
+All interpretations, conclusions, and analytical reasoning in this project are the team's own work. LLM tools were used only to speed up coding, formatting, and writing—not to generate original insights or decide on methods.
+

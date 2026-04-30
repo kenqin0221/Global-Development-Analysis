@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exploratory Data Analysis – DSAN-5000: Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../report/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="../../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data-collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data-cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/eda/main.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM usage Log</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about_me_kq.html"> 
+<span class="menu-text">About Me Ken Qin</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about_me_zzw.html"> 
+<span class="menu-text">About Me Zizheng Wang</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#eda" id="toc-eda" class="nav-link active" data-scroll-target="#eda">EDA</a></li>
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#methods-and-codes" id="toc-methods-and-codes" class="nav-link" data-scroll-target="#methods-and-codes">Methods and Codes</a></li>
+  <li><a href="#anaylysis-over-the-correlation" id="toc-anaylysis-over-the-correlation" class="nav-link" data-scroll-target="#anaylysis-over-the-correlation">Anaylysis over the correlation</a></li>
+  <li><a href="#categorical-variables" id="toc-categorical-variables" class="nav-link" data-scroll-target="#categorical-variables">Categorical Variables</a></li>
+  <li><a href="#key-insights" id="toc-key-insights" class="nav-link" data-scroll-target="#key-insights">Key Insights</a></li>
+  <li><a href="#bivariate-and-multivariate-analysis" id="toc-bivariate-and-multivariate-analysis" class="nav-link" data-scroll-target="#bivariate-and-multivariate-analysis">Bivariate and Multivariate Analysis</a></li>
+  <li><a href="#boxplot-of-fetures-corr-with-developed-or-not" id="toc-boxplot-of-fetures-corr-with-developed-or-not" class="nav-link" data-scroll-target="#boxplot-of-fetures-corr-with-developed-or-not">Boxplot of fetures corr with developed or not</a></li>
+  <li><a href="#bivariate-analysis" id="toc-bivariate-analysis" class="nav-link" data-scroll-target="#bivariate-analysis">Bivariate analysis</a></li>
+  <li><a href="#yearly-means-by-developement-status" id="toc-yearly-means-by-developement-status" class="nav-link" data-scroll-target="#yearly-means-by-developement-status">Yearly means by developement status</a></li>
+  <li><a href="#key-takeaway" id="toc-key-takeaway" class="nav-link" data-scroll-target="#key-takeaway">Key Takeaway</a></li>
+  <li><a href="#statistical-insight" id="toc-statistical-insight" class="nav-link" data-scroll-target="#statistical-insight">Statistical Insight</a></li>
+  <li><a href="#t-test" id="toc-t-test" class="nav-link" data-scroll-target="#t-test">T-test</a>
+  <ul class="collapse">
+  <li><a href="#takeaway" id="toc-takeaway" class="nav-link" data-scroll-target="#takeaway">Takeaway</a></li>
+  <li><a href="#chi-square-test" id="toc-chi-square-test" class="nav-link" data-scroll-target="#chi-square-test">Chi-Square Test</a></li>
+  </ul></li>
+  <li><a href="#takeaway-1" id="toc-takeaway-1" class="nav-link" data-scroll-target="#takeaway-1">Takeaway</a></li>
+  <li><a href="#anova" id="toc-anova" class="nav-link" data-scroll-target="#anova">ANOVA</a></li>
+  <li><a href="#takeaway-2" id="toc-takeaway-2" class="nav-link" data-scroll-target="#takeaway-2">Takeaway</a></li>
+  <li><a href="#storytelling-and-visualization" id="toc-storytelling-and-visualization" class="nav-link" data-scroll-target="#storytelling-and-visualization">Storytelling and visualization</a></li>
+  <li><a href="#key-takeaway-1" id="toc-key-takeaway-1" class="nav-link" data-scroll-target="#key-takeaway-1">Key Takeaway</a></li>
+  <li><a href="#kurtosis-and-log-transformation" id="toc-kurtosis-and-log-transformation" class="nav-link" data-scroll-target="#kurtosis-and-log-transformation">Kurtosis and log transformation</a></li>
+  <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization">Normalization</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exploratory Data Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="eda" class="level1">
+<h1>EDA</h1>
+<p><img src="../../assets/eda.png" class="img-fluid"></p>
+</section>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>In this session, I will perform the necessary EDA process for the cleaned data including the kurtosis analysis, log transformation if needed. Moreover, I will perform some heatmaps, scatterplots and some correlation analysis over the features. I also will perform some analysis over the time on different countries like USA, China, India etc. I will also have some Univariate Analysis over the single features by using the bar plots. At last, I will perform the normalization and have some introduction over the methods of the normalization that we perform on the data for the final model training process.</p>
+<div id="cell-3" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> kurtosis, skew, gaussian_kde</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-4" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/worldbank_clean_data_for_EDA.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>exclude_cols <span class="op">=</span> {<span class="st">"year"</span>, <span class="st">"developed_binary"</span>, <span class="st">"region_int"</span>}</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> df2.select_dtypes(include<span class="op">=</span>[np.number]).columns.tolist()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> numeric_cols <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> exclude_cols]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Numeric cols:"</span>, numeric_cols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Numeric cols: ['life_expectancy', 'immun_dpt', 'infant_mortality', 'under5_mortality', 'maternal_mortality', 'gdp_pc', 'gdp_growth', 'unemployment', 'gdp_total', 'sec_enroll', 'age_65_plus', 'urban_pct', 'electricity_access', 'pm25', 'population']</code></pre>
+</div>
+</div>
+</section>
+<section id="methods-and-codes" class="level1">
+<h1>Methods and Codes</h1>
+</section>
+<section id="anaylysis-over-the-correlation" class="level1">
+<h1>Anaylysis over the correlation</h1>
+<p>We first performed the correlation analysis over the different columns. In this section, we want to understand those highly correlated variables except the target variable which is the life expectancy. Through this analysis, we can drop some of the highly correlated variables because those will contain similar information and will be harmful in the machine learning training process.</p>
+<div id="cell-7" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> df2[numeric_cols].corr()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plt.imshow(corr.to_numpy(), aspect<span class="op">=</span><span class="st">"auto"</span>, interpolation<span class="op">=</span><span class="st">"nearest"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Correlation Heatmap"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(<span class="bu">range</span>(<span class="bu">len</span>(numeric_cols)), numeric_cols, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.yticks(<span class="bu">range</span>(<span class="bu">len</span>(numeric_cols)), numeric_cols)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-8" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="st">"developed_binary"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>id_cols <span class="op">=</span> [<span class="st">"country"</span>, <span class="st">"year"</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># features (exclude id + target)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df2.columns <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> id_cols <span class="op">+</span> [target]]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># top features by corr with the target</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> df2[features <span class="op">+</span> [target]].corr(numeric_only<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>target_corr <span class="op">=</span> (</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    corr[target]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    .drop(target)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    .sort_values(key<span class="op">=</span><span class="kw">lambda</span> s: s.<span class="bu">abs</span>(), ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>top8 <span class="op">=</span> <span class="bu">list</span>(target_corr.index[:<span class="dv">8</span>])</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boxplot_two_groups(ax, feature, title<span class="op">=</span><span class="va">None</span>, showfliers<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    data0 <span class="op">=</span> df2[df2[target] <span class="op">==</span> <span class="dv">0</span>][feature].dropna()</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    data1 <span class="op">=</span> df2[df2[target] <span class="op">==</span> <span class="dv">1</span>][feature].dropna()</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    ax.boxplot([data0, data1],</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>               labels<span class="op">=</span>[<span class="st">"Not developed"</span>, <span class="st">"Developed"</span>],</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>               showfliers<span class="op">=</span>showfliers)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title <span class="kw">or</span> <span class="ss">f"</span><span class="sc">{</span>feature<span class="sc">}</span><span class="ss"> by development"</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(feature)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> scatter_by_class(ax, x, y, title<span class="op">=</span><span class="va">None</span>, sample_n<span class="op">=</span><span class="dv">3000</span>, random_state<span class="op">=</span><span class="dv">42</span>):</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    samp <span class="op">=</span> df2.sample(n<span class="op">=</span><span class="bu">min</span>(sample_n, <span class="bu">len</span>(df2)), random_state<span class="op">=</span>random_state)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> val, label, marker <span class="kw">in</span> [(<span class="fl">0.0</span>, <span class="st">"Not developed"</span>, <span class="st">"x"</span>), (<span class="fl">1.0</span>, <span class="st">"Developed"</span>, <span class="st">"x"</span>)]:</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        sub <span class="op">=</span> samp[samp[target] <span class="op">==</span> val]</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        ax.scatter(sub[x], sub[y], s<span class="op">=</span><span class="dv">10</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, marker<span class="op">=</span>marker, label<span class="op">=</span>label)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title <span class="kw">or</span> <span class="ss">f"</span><span class="sc">{</span>x<span class="sc">}</span><span class="ss"> vs </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(x)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(y)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    ax.legend(frameon<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_year_mean(ax, var, title<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    yearly <span class="op">=</span> df2.groupby([<span class="st">"year"</span>, target])[var].mean().reset_index()</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> val, label <span class="kw">in</span> [(<span class="fl">0.0</span>, <span class="st">"Not developed"</span>), (<span class="fl">1.0</span>, <span class="st">"Developed"</span>)]:</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>        sub <span class="op">=</span> yearly[yearly[target] <span class="op">==</span> val]</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        ax.plot(sub[<span class="st">"year"</span>], sub[var], label<span class="op">=</span>label)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title <span class="kw">or</span> <span class="ss">f"Yearly mean of </span><span class="sc">{</span>var<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"year"</span>)</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(var)</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    ax.legend(frameon<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="categorical-variables" class="level1">
+<h1>Categorical Variables</h1>
+<p>In this section, we will have some analysis over the categorical variables which are to tell whether the country is developed or not. Moreover , we also want to take a look over the distribution of developed country across different regions. By doing the first analysis, we can understand if the data is balanced or not for our future machine learning model training process. We want to do the binary classification over this category which is about to predict if a country is developed or not given the necessary data. In the second part, we want to see if there’s actually a kind of special pattern existing in different regions so that some region have a lot more developed countries than the other regions.</p>
+<div id="cell-10" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">4</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># binary class count</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> df2[target].value_counts().sort_index()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].bar(counts.index.astype(<span class="bu">str</span>), counts.values)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Developed vs under Developed"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(target)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"count"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) Region developed rate</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"region_int"</span> <span class="kw">in</span> df2.columns:</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    reg_rate <span class="op">=</span> df2.groupby(<span class="st">"region_int"</span>)[target].mean().sort_index()</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].bar(reg_rate.index.astype(<span class="bu">str</span>), reg_rate.values)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].set_title(<span class="st">"Average developed rate for different regions"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].set_xlabel(<span class="st">"region_int"</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].set_ylabel(<span class="st">"developed rate"</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="key-insights" class="level1">
+<h1>Key Insights</h1>
+<p>We observe that there is highly correlated pair of the variables which is the infant_mortality and under_5 mortality. We will drop one of them in the future and keep one of them. Moreover, we find out that for the binary classification, the data is fine , there are more developing countries in the world which is intuitively correct. Moreover, we do have some patterns of distribution of developed countries across the regions. This kind of phenomena is also good because this can be an indicator for us doing the unsupervised learning that we want to do the clustering for countries and organize them into different clusters based on the regions.</p>
+</section>
+<section id="bivariate-and-multivariate-analysis" class="level1">
+<h1>Bivariate and Multivariate Analysis</h1>
+<p>In this section, we will perform some analysis of multiple variables to see if there’s any relations exist between them. We will see if the developed countries and developing countries have any relations between different variables like mortality, gdp, sec_enroll etc. We will also have analysis of how these two kinds of countries grow in different scale. Moreover, we will also see if there’s some colinearity between different variables so that we can handle them.</p>
+</section>
+<section id="boxplot-of-fetures-corr-with-developed-or-not" class="level1">
+<h1>Boxplot of fetures corr with developed or not</h1>
+<p>In this section, we will have an analysis of top 6 features that are most correlated with the regression target. By doing this we can have an overview of which structural dimensions like economic, education, infrastructure etc. most distinguish the development status.</p>
+<div id="cell-14" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>top6 <span class="op">=</span> top8[:<span class="dv">6</span>]</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">8</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.ravel()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, f <span class="kw">in</span> <span class="bu">enumerate</span>(top6):</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    boxplot_two_groups(axes[i], f, title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>f<span class="sc">}</span><span class="ss"> by development"</span>, showfliers<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(top6), <span class="bu">len</span>(axes)):</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    axes[j].axis(<span class="st">"off"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"corr with developed or not"</span>, y<span class="op">=</span><span class="dv">1</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="bivariate-analysis" class="level1">
+<h1>Bivariate analysis</h1>
+<p>In this section, we have analysis of different pairs of variables to see if there’s joint pattern of these pairs. For example, we have analyzed the GDP per capita and life expectancy to see whether the development level is better understood as a multi-dimensional state rather than a single indicator/dimension state. We also analyzed the DPT immunization and under-5 mortality to see whether the health indicators behave as a coherent system bundle. The Urbanization and Electricity Access gives us the potential threshold or ceiling effects in the infrastructure level and also this shows how city formation and services co-evolve. The Urbanization and PM2.5 gives us an overview of the relationship between the pollution and urbanization. Does the pollution be the side-effect of the urbanization.</p>
+<div id="cell-16" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> [</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"gdp_pc"</span>, <span class="st">"life_expectancy"</span>, <span class="st">"GDP per capita vs Life Expectancy"</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"immun_dpt"</span>, <span class="st">"under5_mortality"</span>, <span class="st">"DPT Immunization vs Under-5 Mortality"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"urban_pct"</span>, <span class="st">"electricity_access"</span>, <span class="st">"Urbanization vs Electricity Access"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"urban_pct"</span>, <span class="st">"pm25"</span>, <span class="st">"Urbanization vs PM2.5"</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">10</span>))</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.ravel()</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (x, y, title) <span class="kw">in</span> <span class="bu">zip</span>(axes, pairs):</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> x <span class="kw">in</span> df2.columns <span class="kw">and</span> y <span class="kw">in</span> df2.columns:</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        scatter_by_class(ax, x, y, title<span class="op">=</span>title, sample_n<span class="op">=</span><span class="dv">3000</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f"Missing: </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss"> or </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Bivariate relationships by development status"</span>, y<span class="op">=</span><span class="fl">1.02</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="yearly-means-by-developement-status" class="level1">
+<h1>Yearly means by developement status</h1>
+<p>In this section, we analyze the group level trends of time through 1961 to 2023. This gives us an overview of cross sectional differences to development trajectories.</p>
+<div id="cell-18" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>trend_vars <span class="op">=</span> [<span class="st">"life_expectancy"</span>, <span class="st">"gdp_pc"</span>, <span class="st">"maternal_mortality"</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">4</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, v <span class="kw">in</span> <span class="bu">zip</span>(axes, trend_vars):</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> v <span class="kw">in</span> df2.columns:</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        plot_year_mean(ax, v, title<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">: yearly mean by development"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f"Missing: </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Long-run trends by development status"</span>, y<span class="op">=</span><span class="fl">1.08</span>, fontsize<span class="op">=</span><span class="dv">14</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="key-takeaway" class="level1">
+<h1>Key Takeaway</h1>
+<p>From the above graphs, we can conclude that the development status appears to be on the system level rather than just depends on the GDP, it also depends on the education, infrastructure, urbanization and health outcomes. Moreover, from the GDP per capita and life expectancy graph, we can see that the group separate visibly in the space which indicating that the GDP and longevity jointly operate as strong indicators of development. From the DPT Immunization and Under-5 Mortality we can know that higher immunization indicate lower mortality rate in child and developed countries more lied on the high coverage low mortality region. The Urbanization and electricity Access tells us the Electricity access appears in more developed countries but also show saturation near the top end. Lastly, the Urbanization and PM2.5 tells us that higher developement often align with lower PM2.5 on average, which indicate that the air quality reflects both development and regulatory capacity. For the time related graphs, we can know that health indicators show improvement in long run. However, the economic stratification remains persistent across this dataset.</p>
+<p>Because life expectancy is the regression target, strong correlations between the target and health indicators are expected and desirable. To reduce multicollinearity among predictors, we removed one of the two highly redundant mortality features which is the infant_mortality in this case.</p>
+<div id="cell-21" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="op">=</span> df2.drop(columns<span class="op">=</span>[<span class="st">"infant_mortality"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="statistical-insight" class="level1">
+<h1>Statistical Insight</h1>
+<p>In this section, we will have some statitical testing which are two-way t-test, ANOVA and chi-squre for the independence check. After that, we will do the normalization over the dataset.</p>
+</section>
+<section id="t-test" class="level1">
+<h1>T-test</h1>
+<p>In this section, we will do the Welch t-test over the data, because these two variables have different standard deviation. Our question will be: Are there significant different existing for life expectancy regarding of developed and developing countries? NULL HYPOTHESIS: The mean of life expectancy for developed country is the same as developing countries’ ALTERNATIVE HYPOTHESIS: The mean of life expectancy for developed country is different from the developing countries’</p>
+<div id="cell-24" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>required_cols <span class="op">=</span> [<span class="st">"developed_binary"</span>, <span class="st">"life_expectancy"</span>, <span class="st">"region_int"</span>, <span class="st">"gdp_pc"</span>]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>dev <span class="op">=</span> df2.loc[df2[<span class="st">"developed_binary"</span>] <span class="op">==</span> <span class="fl">1.0</span>, <span class="st">"life_expectancy"</span>].dropna()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>nondev <span class="op">=</span> df2.loc[df2[<span class="st">"developed_binary"</span>] <span class="op">==</span> <span class="fl">0.0</span>, <span class="st">"life_expectancy"</span>].dropna()</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>t_stat, p_val <span class="op">=</span> stats.ttest_ind(dev, nondev, equal_var<span class="op">=</span><span class="va">False</span>)  <span class="co"># Welch</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"n_dev=</span><span class="sc">{</span><span class="bu">len</span>(dev)<span class="sc">}</span><span class="ss">, n_nondev=</span><span class="sc">{</span><span class="bu">len</span>(nondev)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean_dev=</span><span class="sc">{</span>dev<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">, mean_nondev=</span><span class="sc">{</span>nondev<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"t-stat=</span><span class="sc">{</span>t_stat<span class="sc">:.4f}</span><span class="ss">, p-value=</span><span class="sc">{</span>p_val<span class="sc">:.6g}</span><span class="ss">"</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n_dev=5418, n_nondev=8253
+mean_dev=73.410, mean_nondev=60.136
+t-stat=92.7983, p-value=0
+</code></pre>
+</div>
+</div>
+<section id="takeaway" class="level3">
+<h3 class="anchored" data-anchor-id="takeaway">Takeaway</h3>
+<p>We can see that the results indicate we can reject the null hypothesis that they do not have the same mean</p>
+</section>
+<section id="chi-square-test" class="level3">
+<h3 class="anchored" data-anchor-id="chi-square-test">Chi-Square Test</h3>
+<p>In this section, we will do the Chi-square test to see if the developed binary and region_int are independent or not. NULL HYPOTHESIS: The developed_binary is independent from the region_int ALTERNATIVE: They are not independent.</p>
+<div id="cell-27" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ct <span class="op">=</span> pd.crosstab(df2[<span class="st">"region_int"</span>], df2[<span class="st">"developed_binary"</span>])</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>chi2, p_chi, dof, expected <span class="op">=</span> stats.chi2_contingency(ct)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"chi2=</span><span class="sc">{</span>chi2<span class="sc">:.4f}</span><span class="ss">, dof=</span><span class="sc">{</span>dof<span class="sc">}</span><span class="ss">, p-value=</span><span class="sc">{</span>p_chi<span class="sc">:.6g}</span><span class="ss">"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>chi2=3682.0630, dof=6, p-value=0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="takeaway-1" class="level1">
+<h1>Takeaway</h1>
+<p>The result show that we can reject the null hypothesis that they are actually not independent to each other.</p>
+</section>
+<section id="anova" class="level1">
+<h1>ANOVA</h1>
+<p>In this section, we will perform the ANOVA test over the dataset to see if the GDP per capita is significantly different in different regions. NULL HYPOTHESIS: The mean of GDP per capita is the same in different regions ALTERNATIVE HYPOTHESIS: The mean is different across the regions</p>
+<div id="cell-30" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> []</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>group_labels <span class="op">=</span> []</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> reg, sub <span class="kw">in</span> df2.groupby(<span class="st">"region_int"</span>):</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> sub[<span class="st">"gdp_pc"</span>].dropna().values</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(vals) <span class="op">&gt;</span> <span class="dv">1</span>:  <span class="co"># need at least 2 points for variance</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>        groups.append(vals)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        group_labels.append(reg)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(groups) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"Not enough region groups with data to run ANOVA."</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>f_stat, p_aov <span class="op">=</span> stats.f_oneway(<span class="op">*</span>groups)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"F-stat=</span><span class="sc">{</span>f_stat<span class="sc">:.4f}</span><span class="ss">, p-value=</span><span class="sc">{</span>p_aov<span class="sc">:.6g}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>F-stat=45.0227, p-value=7.28963e-55</code></pre>
+</div>
+</div>
+</section>
+<section id="takeaway-2" class="level1">
+<h1>Takeaway</h1>
+<p>We can conclude that we reject the null hypothesis that the mean gdp per capita is different across different regions.</p>
+</section>
+<section id="storytelling-and-visualization" class="level1">
+<h1>Storytelling and visualization</h1>
+<p>In this part, we will perform a data visualization technique to give audience a basic story of the data. We plan to use the different countries to see the distribution of the population and then who develop the most in recent years.</p>
+<div id="cell-33" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>df2.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">life_expectancy</th>
+<th data-quarto-table-cell-role="th">immun_dpt</th>
+<th data-quarto-table-cell-role="th">under5_mortality</th>
+<th data-quarto-table-cell-role="th">maternal_mortality</th>
+<th data-quarto-table-cell-role="th">gdp_pc</th>
+<th data-quarto-table-cell-role="th">gdp_growth</th>
+<th data-quarto-table-cell-role="th">unemployment</th>
+<th data-quarto-table-cell-role="th">gdp_total</th>
+<th data-quarto-table-cell-role="th">sec_enroll</th>
+<th data-quarto-table-cell-role="th">age_65_plus</th>
+<th data-quarto-table-cell-role="th">urban_pct</th>
+<th data-quarto-table-cell-role="th">electricity_access</th>
+<th data-quarto-table-cell-role="th">pm25</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">developed_binary</th>
+<th data-quarto-table-cell-role="th">region_int</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>ABW</td>
+<td>1961</td>
+<td>64.215</td>
+<td>89.0</td>
+<td>24.6</td>
+<td>55.0</td>
+<td>7297.610425</td>
+<td>16.078431</td>
+<td>6.503</td>
+<td>4.055866e+08</td>
+<td>97.556534</td>
+<td>2.870714</td>
+<td>50.761</td>
+<td>100.0</td>
+<td>18.968652</td>
+<td>55578.0</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>ABW</td>
+<td>1962</td>
+<td>64.602</td>
+<td>89.0</td>
+<td>24.6</td>
+<td>55.0</td>
+<td>7201.466480</td>
+<td>16.078431</td>
+<td>6.503</td>
+<td>4.055866e+08</td>
+<td>97.556534</td>
+<td>2.902166</td>
+<td>50.746</td>
+<td>100.0</td>
+<td>18.968652</td>
+<td>56320.0</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>ABW</td>
+<td>1963</td>
+<td>64.944</td>
+<td>89.0</td>
+<td>24.6</td>
+<td>55.0</td>
+<td>7115.304589</td>
+<td>16.078431</td>
+<td>6.503</td>
+<td>4.055866e+08</td>
+<td>97.556534</td>
+<td>2.949045</td>
+<td>50.730</td>
+<td>100.0</td>
+<td>18.968652</td>
+<td>57002.0</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>ABW</td>
+<td>1964</td>
+<td>65.303</td>
+<td>89.0</td>
+<td>24.6</td>
+<td>55.0</td>
+<td>7039.111963</td>
+<td>16.078431</td>
+<td>6.503</td>
+<td>4.055866e+08</td>
+<td>97.556534</td>
+<td>3.021573</td>
+<td>50.715</td>
+<td>100.0</td>
+<td>18.968652</td>
+<td>57619.0</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>ABW</td>
+<td>1965</td>
+<td>65.615</td>
+<td>89.0</td>
+<td>24.6</td>
+<td>55.0</td>
+<td>6970.039391</td>
+<td>16.078431</td>
+<td>6.503</td>
+<td>4.055866e+08</td>
+<td>97.556534</td>
+<td>3.119093</td>
+<td>50.700</td>
+<td>100.0</td>
+<td>18.968652</td>
+<td>58190.0</td>
+<td>1.0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-34" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cartopy.io <span class="im">import</span> shapereader</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>df2[<span class="st">"year"</span>] <span class="op">=</span> pd.to_numeric(df2[<span class="st">"year"</span>], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>latest <span class="op">=</span> (df2.dropna(subset<span class="op">=</span>[<span class="st">"year"</span>, <span class="st">"population"</span>]).sort_values([<span class="st">"country"</span>, <span class="st">"year"</span>]).groupby(<span class="st">"country"</span>, as_index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>            .tail(<span class="dv">1</span>))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>shp <span class="op">=</span> shapereader.natural_earth(resolution<span class="op">=</span><span class="st">"110m"</span>, category<span class="op">=</span><span class="st">"cultural"</span>,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>                                name<span class="op">=</span><span class="st">"admin_0_countries"</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>world <span class="op">=</span> gpd.read_file(shp)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>avg_len <span class="op">=</span> latest[<span class="st">"country"</span>].astype(<span class="bu">str</span>).<span class="bu">str</span>.<span class="bu">len</span>().mean()</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"ADM0_A3"</span> <span class="kw">in</span> world.columns <span class="kw">and</span> avg_len <span class="op">&lt;=</span> <span class="dv">3</span>:</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    merged <span class="op">=</span> world.merge(latest, left_on<span class="op">=</span><span class="st">"ADM0_A3"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    merged <span class="op">=</span> world.merge(latest, left_on<span class="op">=</span><span class="st">"NAME"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>merged[<span class="st">"pop_log10"</span>] <span class="op">=</span> np.where(merged[<span class="st">"population"</span>] <span class="op">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>                               np.log10(merged[<span class="st">"population"</span>]),</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>                               np.nan)</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> merged.plot(column<span class="op">=</span><span class="st">"pop_log10"</span>, figsize<span class="op">=</span>(<span class="dv">14</span>,<span class="dv">8</span>), legend<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>                 missing_kwds<span class="op">=</span>{<span class="st">"color"</span>:<span class="st">"lightgrey"</span>, <span class="st">"label"</span>:<span class="st">"No data"</span>})</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Global population distribution in 2023"</span>)</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-35" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>early <span class="op">=</span> df2[(df2[<span class="st">"year"</span>] <span class="op">&gt;=</span> <span class="dv">1961</span>) <span class="op">&amp;</span> (df2[<span class="st">"year"</span>] <span class="op">&lt;=</span> <span class="dv">1969</span>)]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>late  <span class="op">=</span> df2[(df2[<span class="st">"year"</span>] <span class="op">&gt;=</span> <span class="dv">2010</span>) <span class="op">&amp;</span> (df2[<span class="st">"year"</span>] <span class="op">&lt;=</span> <span class="dv">2023</span>)]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>early_mean <span class="op">=</span> (early.groupby(<span class="st">"country"</span>, as_index<span class="op">=</span><span class="va">False</span>)[<span class="st">"life_expectancy"</span>]</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                   .mean()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                   .rename(columns<span class="op">=</span>{<span class="st">"life_expectancy"</span>: <span class="st">"le_1960s"</span>}))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>late_mean <span class="op">=</span> (late.groupby(<span class="st">"country"</span>, as_index<span class="op">=</span><span class="va">False</span>)[<span class="st">"life_expectancy"</span>]</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>                  .mean()</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                  .rename(columns<span class="op">=</span>{<span class="st">"life_expectancy"</span>: <span class="st">"le_recent"</span>}))</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> early_mean.merge(late_mean, on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>delta[<span class="st">"le_gain"</span>] <span class="op">=</span> delta[<span class="st">"le_recent"</span>] <span class="op">-</span> delta[<span class="st">"le_1960s"</span>]</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"ADM0_A3"</span> <span class="kw">in</span> world.columns:</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    merged_le <span class="op">=</span> world.merge(delta, left_on<span class="op">=</span><span class="st">"ADM0_A3"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Merged by ISO3: ADM0_A3"</span>)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="st">"iso_a3"</span> <span class="kw">in</span> world.columns:</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    merged_le <span class="op">=</span> world.merge(delta, left_on<span class="op">=</span><span class="st">"iso_a3"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Merged by ISO3: iso_a3"</span>)</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="st">"NAME"</span> <span class="kw">in</span> world.columns:</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    merged_le <span class="op">=</span> world.merge(delta, left_on<span class="op">=</span><span class="st">"NAME"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Merged by name: NAME"</span>)</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="st">"name"</span> <span class="kw">in</span> world.columns:</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    merged_le <span class="op">=</span> world.merge(delta, left_on<span class="op">=</span><span class="st">"name"</span>, right_on<span class="op">=</span><span class="st">"country"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Merged by name: name"</span>)</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"No usable merge key found in world (ADM0_A3/iso_a3/NAME/name)."</span>)</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing le_gain after merge:"</span>, merged_le[<span class="st">"le_gain"</span>].isna().mean())</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> merged_le.plot(</span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>    column<span class="op">=</span><span class="st">"le_gain"</span>,</span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>    figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">7</span>),</span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a>    legend<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Life expectancy gain: early vs recen"</span>)</span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Merged by ISO3: ADM0_A3
+Missing le_gain after merge: 0.05649717514124294</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-16-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="key-takeaway-1" class="level1">
+<h1>Key Takeaway</h1>
+<p>From the visualization above, we can see that the population map locates where the world’s demographic center of gravity sits. The life expectancy gain map shifts the focus from where the people are to where the health improved the most over the years comparing the 1960s and the most recent years. These two maps together can help us have an overview of how the world develope. For example, the Arab region, we can see that the population in this area is not that much but if we take a look of the gain map, we can see the change of the population in this area is pretty massive. This also aligns with what we saw these years that the development is going really well in these areas.</p>
+</section>
+<section id="kurtosis-and-log-transformation" class="level1">
+<h1>Kurtosis and log transformation</h1>
+<p>In this section, we will do the kurtosis and skewness analysis of the data, to see if the distribution is good for us to train the model. The skewness can tell us if there’s outliers or longtail existing in the dataset and the kurtosis can help us to choose a more robust scaling way to handle the data like IQR or median. These methods can help us prevent or tell us why the model is inconsistent. Then we do the log transformation to the dataset so that we can have a more bell shaped distribution which is more consistent for the model training process.</p>
+<div id="cell-38" class="cell" data-execution_count="53">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_kurtosis_grid(df, cols, ncols<span class="op">=</span><span class="dv">2</span>, bins<span class="op">=</span><span class="dv">30</span>, figsize_per_col<span class="op">=</span><span class="dv">6</span>, figsize_per_row<span class="op">=</span><span class="dv">4</span>):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> cols <span class="cf">if</span> c <span class="kw">in</span> df.columns]</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    valid_cols <span class="op">=</span> []</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> cols:</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> pd.to_numeric(df[c], errors<span class="op">=</span><span class="st">"coerce"</span>).dropna()</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(x) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>            valid_cols.append(c)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(valid_cols) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"No valid columns to plot."</span>)</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(valid_cols)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    nrows <span class="op">=</span> <span class="bu">int</span>(np.ceil(n <span class="op">/</span> ncols))</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    figsize <span class="op">=</span> (figsize_per_col <span class="op">*</span> ncols, figsize_per_row <span class="op">*</span> nrows)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(nrows<span class="op">=</span>nrows, ncols<span class="op">=</span>ncols, figsize<span class="op">=</span>figsize)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    axes <span class="op">=</span> np.array(axes).reshape(<span class="op">-</span><span class="dv">1</span>)  <span class="co"># flatten</span></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, col <span class="kw">in</span> <span class="bu">enumerate</span>(valid_cols):</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>        ax <span class="op">=</span> axes[i]</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> pd.to_numeric(df[col], errors<span class="op">=</span><span class="st">"coerce"</span>).dropna()</span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>        k_excess <span class="op">=</span> kurtosis(x, fisher<span class="op">=</span><span class="va">True</span>, bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> skew(x, bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>        ax.hist(x, bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, edgecolor<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>        <span class="co"># KDE</span></span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>            kde <span class="op">=</span> gaussian_kde(x)</span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>            xs <span class="op">=</span> np.linspace(x.<span class="bu">min</span>(), x.<span class="bu">max</span>(), <span class="dv">300</span>)</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>            ax.plot(xs, kde(xs))</span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span>:</span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">pass</span></span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>        ax.set_title(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ch">\n</span><span class="ss">skew=</span><span class="sc">{</span>s<span class="sc">:.2f}</span><span class="ss">, excess kurtosis=</span><span class="sc">{</span>k_excess<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>        ax.set_xlabel(col)</span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>        ax.set_ylabel(<span class="st">"Density"</span>)</span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">1</span>, <span class="bu">len</span>(axes)):</span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>        axes[j].axis(<span class="st">"off"</span>)</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-39" class="cell" data-execution_count="54">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"life_expectancy"</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"immun_dpt"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gdp_pc"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"population"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gdp_growth"</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"infant_mortality"</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"maternal_mortality"</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"urban_pct"</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>plot_kurtosis_grid(df2, cols, ncols<span class="op">=</span><span class="dv">2</span>, bins<span class="op">=</span><span class="dv">30</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-40" class="cell" data-execution_count="55">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> numeric_cols <span class="cf">if</span> c <span class="kw">in</span> df2.columns]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>skewness <span class="op">=</span> df2[numeric_cols].skew(numeric_only<span class="op">=</span><span class="va">True</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>kurt <span class="op">=</span> df2[numeric_cols].kurt(numeric_only<span class="op">=</span><span class="va">True</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>)  <span class="co"># excess kurtosis</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"skew"</span>: skewness,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"excess_kurtosis"</span>: kurt,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"min"</span>: df2[numeric_cols].<span class="bu">min</span>(numeric_only<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pct_zero"</span>: (df2[numeric_cols] <span class="op">==</span> <span class="dv">0</span>).mean()</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>}).sort_values([<span class="st">"skew"</span>, <span class="st">"excess_kurtosis"</span>], ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary.head(<span class="dv">20</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                         skew  excess_kurtosis           min  pct_zero
+gdp_total           15.315101       294.865567  2.585956e+06  0.000000
+gdp_pc              14.718843       246.187622  1.180132e+01  0.000000
+population           9.751394       106.119330  2.970000e+03  0.000000
+maternal_mortality   3.792346        26.370699  1.000000e+00  0.000000
+under5_mortality     1.747882         3.303658  1.400000e+00  0.000000
+age_65_plus          1.430328         1.788423  8.624646e-01  0.000000
+unemployment         1.400711         2.156880  1.000000e-01  0.000000
+pm25                 1.389886         1.849448  4.895181e+00  0.000000
+gdp_growth           0.258479        21.104331 -6.404711e+01  0.002633
+urban_pct            0.105658        -0.997580  2.115000e+00  0.000000
+sec_enroll          -0.246326        -0.814237  0.000000e+00  0.000878
+life_expectancy     -0.776046         0.227759  1.098900e+01  0.000000
+electricity_access  -1.088175        -0.393322  5.338985e-01  0.000000
+immun_dpt           -1.127169         0.070166  1.000000e+00  0.000000</code></pre>
+</div>
+</div>
+<div id="cell-41" class="cell" data-execution_count="56">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>log_cols <span class="op">=</span> [<span class="st">"gdp_pc"</span>, <span class="st">"population"</span>, <span class="st">"maternal_mortality"</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>log_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> log_cols <span class="cf">if</span> c <span class="kw">in</span> df2.columns]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> log_cols:</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    df2[c] <span class="op">=</span> pd.to_numeric(df2[c], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    df2[c] <span class="op">=</span> np.log1p(df2[c].clip(lower<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-42" class="cell" data-execution_count="57">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>df2.describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="57">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">life_expectancy</th>
+<th data-quarto-table-cell-role="th">immun_dpt</th>
+<th data-quarto-table-cell-role="th">under5_mortality</th>
+<th data-quarto-table-cell-role="th">maternal_mortality</th>
+<th data-quarto-table-cell-role="th">gdp_pc</th>
+<th data-quarto-table-cell-role="th">gdp_growth</th>
+<th data-quarto-table-cell-role="th">unemployment</th>
+<th data-quarto-table-cell-role="th">gdp_total</th>
+<th data-quarto-table-cell-role="th">sec_enroll</th>
+<th data-quarto-table-cell-role="th">age_65_plus</th>
+<th data-quarto-table-cell-role="th">urban_pct</th>
+<th data-quarto-table-cell-role="th">electricity_access</th>
+<th data-quarto-table-cell-role="th">pm25</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">developed_binary</th>
+<th data-quarto-table-cell-role="th">region_int</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">count</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>1.367100e+04</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mean</td>
+<td>1992.000000</td>
+<td>65.396729</td>
+<td>72.469936</td>
+<td>69.531779</td>
+<td>4.400515</td>
+<td>7.846393</td>
+<td>3.094083</td>
+<td>7.729942</td>
+<td>1.583688e+11</td>
+<td>69.249085</td>
+<td>6.718297</td>
+<td>52.118679</td>
+<td>75.880292</td>
+<td>26.568043</td>
+<td>14.799397</td>
+<td>0.396313</td>
+<td>2.493088</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">std</td>
+<td>18.184907</td>
+<td>11.147562</td>
+<td>28.033815</td>
+<td>77.741369</td>
+<td>1.600879</td>
+<td>1.829683</td>
+<td>7.248725</td>
+<td>5.686867</td>
+<td>9.630364e+11</td>
+<td>36.039798</td>
+<td>4.893446</td>
+<td>25.589760</td>
+<td>33.319387</td>
+<td>16.411309</td>
+<td>2.450576</td>
+<td>0.489149</td>
+<td>2.157736</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">min</td>
+<td>1961.000000</td>
+<td>10.989000</td>
+<td>1.000000</td>
+<td>1.400000</td>
+<td>0.693147</td>
+<td>2.549548</td>
+<td>-64.047107</td>
+<td>0.100000</td>
+<td>2.585956e+06</td>
+<td>0.000000</td>
+<td>0.862465</td>
+<td>2.115000</td>
+<td>0.533899</td>
+<td>4.895181</td>
+<td>7.996654</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">25%</td>
+<td>1976.000000</td>
+<td>58.704000</td>
+<td>57.000000</td>
+<td>14.300000</td>
+<td>2.995732</td>
+<td>6.492763</td>
+<td>0.737963</td>
+<td>3.527000</td>
+<td>1.221206e+09</td>
+<td>37.856054</td>
+<td>3.197278</td>
+<td>31.142500</td>
+<td>55.600000</td>
+<td>16.284488</td>
+<td>13.125832</td>
+<td>0.000000</td>
+<td>1.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">50%</td>
+<td>1992.000000</td>
+<td>68.005000</td>
+<td>86.000000</td>
+<td>34.700000</td>
+<td>4.234107</td>
+<td>7.680612</td>
+<td>3.572654</td>
+<td>6.503000</td>
+<td>6.106996e+09</td>
+<td>79.875908</td>
+<td>4.517971</td>
+<td>51.288000</td>
+<td>97.300000</td>
+<td>22.539328</td>
+<td>15.260664</td>
+<td>0.000000</td>
+<td>2.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">75%</td>
+<td>2008.000000</td>
+<td>73.454000</td>
+<td>94.000000</td>
+<td>99.000000</td>
+<td>5.710427</td>
+<td>9.165945</td>
+<td>6.189030</td>
+<td>10.074500</td>
+<td>3.664812e+10</td>
+<td>96.537462</td>
+<td>9.343909</td>
+<td>73.129500</td>
+<td>100.000000</td>
+<td>32.299221</td>
+<td>16.446711</td>
+<td>1.000000</td>
+<td>4.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">max</td>
+<td>2023.000000</td>
+<td>86.372000</td>
+<td>99.000000</td>
+<td>600.000000</td>
+<td>8.699681</td>
+<td>14.594707</td>
+<td>100.000000</td>
+<td>38.800000</td>
+<td>2.772071e+13</td>
+<td>164.079819</td>
+<td>37.319283</td>
+<td>100.000000</td>
+<td>100.000000</td>
+<td>107.144665</td>
+<td>21.086567</td>
+<td>1.000000</td>
+<td>6.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-43" class="cell" data-execution_count="58">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>plot_kurtosis_grid(df2, log_cols, ncols<span class="op">=</span><span class="dv">2</span>, bins<span class="op">=</span><span class="dv">30</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-22-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="normalization" class="level1">
+<h1>Normalization</h1>
+<p>In this section, we performed the normalization process to normalize the different columns. As we know, the different varibles or features can have different scales of number. This will cause a very big problem that some of the big-number features will be dominant in predicting the targets. For example, if we want to use the GDP to predict the life expectancy, the mean of the GDP is much much more than the other variables. Then the GDP will be the most dominant variable predicting the life expectancy which could be wrong. Therefore, we will do the standard scaler normalization to all of the features except some special ones like year and the target.</p>
+<div id="cell-45" class="cell" data-execution_count="59">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> normalize_all_except(</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    df: pd.DataFrame,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    target_cols<span class="op">=</span>(<span class="st">"life_expectancy"</span>,),</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    small_cat_max<span class="op">=</span><span class="dv">6</span>,</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    explicit_exclude<span class="op">=</span>(<span class="st">"year"</span>,)</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> df.copy()</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>    numeric_cols <span class="op">=</span> df.select_dtypes(include<span class="op">=</span>[np.number]).columns.tolist()</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>    target_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> target_cols <span class="cf">if</span> c <span class="kw">in</span> df.columns]</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>    explicit_exclude <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> explicit_exclude <span class="cf">if</span> c <span class="kw">in</span> df.columns]</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>    binary_cols <span class="op">=</span> []</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>    small_cat_cols <span class="op">=</span> []</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> numeric_cols:</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> df[c].dropna().unique()</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>        s_set <span class="op">=</span> <span class="bu">set</span>(s.tolist())</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> s_set.issubset({<span class="dv">0</span>, <span class="dv">1</span>}):</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>            binary_cols.append(c)</span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>            s_set.issubset(<span class="bu">set</span>(<span class="bu">range</span>(<span class="dv">0</span>, small_cat_max <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>            <span class="kw">and</span> <span class="bu">len</span>(s_set) <span class="op">&lt;=</span> (small_cat_max <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>        ):</span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>            small_cat_cols.append(c)</span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a>    exclude <span class="op">=</span> <span class="bu">set</span>(target_cols <span class="op">+</span> binary_cols <span class="op">+</span> small_cat_cols <span class="op">+</span> explicit_exclude)</span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a>    scale_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> numeric_cols <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> exclude]</span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>    scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a>    df[scale_cols] <span class="op">=</span> scaler.fit_transform(df[scale_cols])</span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df, scaler, scale_cols, <span class="bu">list</span>(exclude)</span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>df_norm, scaler, scaled_cols, excluded_cols <span class="op">=</span> normalize_all_except(</span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>    df2,</span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a>    target_cols<span class="op">=</span>(<span class="st">"life_expectancy"</span>,),</span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>    small_cat_max<span class="op">=</span><span class="dv">6</span>,</span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>    explicit_exclude<span class="op">=</span>(<span class="st">"year"</span>,)</span>
+<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-46" class="cell" data-execution_count="60">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>df_norm.describe()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="60">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">life_expectancy</th>
+<th data-quarto-table-cell-role="th">immun_dpt</th>
+<th data-quarto-table-cell-role="th">under5_mortality</th>
+<th data-quarto-table-cell-role="th">maternal_mortality</th>
+<th data-quarto-table-cell-role="th">gdp_pc</th>
+<th data-quarto-table-cell-role="th">gdp_growth</th>
+<th data-quarto-table-cell-role="th">unemployment</th>
+<th data-quarto-table-cell-role="th">gdp_total</th>
+<th data-quarto-table-cell-role="th">sec_enroll</th>
+<th data-quarto-table-cell-role="th">age_65_plus</th>
+<th data-quarto-table-cell-role="th">urban_pct</th>
+<th data-quarto-table-cell-role="th">electricity_access</th>
+<th data-quarto-table-cell-role="th">pm25</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">developed_binary</th>
+<th data-quarto-table-cell-role="th">region_int</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">count</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>1.367100e+04</td>
+<td>13671.000000</td>
+<td>13671.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mean</td>
+<td>1992.000000</td>
+<td>65.396729</td>
+<td>2.494774e-17</td>
+<td>4.157956e-18</td>
+<td>1.829501e-16</td>
+<td>-1.413705e-16</td>
+<td>2.078978e-18</td>
+<td>-6.236934e-17</td>
+<td>-2.494774e-17</td>
+<td>-1.580023e-16</td>
+<td>1.496864e-16</td>
+<td>-1.164228e-16</td>
+<td>4.490593e-16</td>
+<td>-4.573752e-17</td>
+<td>2.702672e-16</td>
+<td>0.396313</td>
+<td>2.493088</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">std</td>
+<td>18.184907</td>
+<td>11.147562</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>1.000037e+00</td>
+<td>0.489149</td>
+<td>2.157736</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">min</td>
+<td>1961.000000</td>
+<td>10.989000</td>
+<td>-2.549512e+00</td>
+<td>-8.764223e-01</td>
+<td>-2.315918e+00</td>
+<td>-2.895058e+00</td>
+<td>-9.262821e+00</td>
+<td>-1.341727e+00</td>
+<td>-1.644507e-01</td>
+<td>-1.921532e+00</td>
+<td>-1.196712e+00</td>
+<td>-1.954122e+00</td>
+<td>-2.261421e+00</td>
+<td>-1.320654e+00</td>
+<td>-2.776078e+00</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">25%</td>
+<td>1976.000000</td>
+<td>58.704000</td>
+<td>-5.518515e-01</td>
+<td>-7.104814e-01</td>
+<td>-8.775395e-01</td>
+<td>-7.398437e-01</td>
+<td>-3.250510e-01</td>
+<td>-7.390881e-01</td>
+<td>-1.631852e-01</td>
+<td>-8.710975e-01</td>
+<td>-7.195640e-01</td>
+<td>-8.197398e-01</td>
+<td>-6.086857e-01</td>
+<td>-6.266368e-01</td>
+<td>-6.829519e-01</td>
+<td>0.000000</td>
+<td>1.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">50%</td>
+<td>1992.000000</td>
+<td>68.005000</td>
+<td>4.826513e-01</td>
+<td>-4.480633e-01</td>
+<td>-1.039521e-01</td>
+<td>-9.060999e-02</td>
+<td>6.602393e-02</td>
+<td>-2.157580e-01</td>
+<td>-1.581117e-01</td>
+<td>2.948743e-01</td>
+<td>-4.496639e-01</td>
+<td>-3.246256e-02</td>
+<td>6.428837e-01</td>
+<td>-2.454930e-01</td>
+<td>1.882348e-01</td>
+<td>0.000000</td>
+<td>2.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">75%</td>
+<td>2008.000000</td>
+<td>73.454000</td>
+<td>7.680314e-01</td>
+<td>3.790684e-01</td>
+<td>8.182755e-01</td>
+<td>7.212177e-01</td>
+<td>4.269800e-01</td>
+<td>4.122910e-01</td>
+<td>-1.263972e-01</td>
+<td>7.572011e-01</td>
+<td>5.365764e-01</td>
+<td>8.210937e-01</td>
+<td>7.239206e-01</td>
+<td>3.492341e-01</td>
+<td>6.722396e-01</td>
+<td>1.000000</td>
+<td>4.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">max</td>
+<td>2023.000000</td>
+<td>86.372000</td>
+<td>9.463940e-01</td>
+<td>6.823749e+00</td>
+<td>2.685602e+00</td>
+<td>3.688377e+00</td>
+<td>1.336917e+01</td>
+<td>5.463676e+00</td>
+<td>2.862130e+01</td>
+<td>2.631374e+00</td>
+<td>6.253692e+00</td>
+<td>1.871181e+00</td>
+<td>7.239206e-01</td>
+<td>4.910003e+00</td>
+<td>2.565682e+00</td>
+<td>1.000000</td>
+<td>6.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-47" class="cell" data-execution_count="61">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>df_norm.to_csv(<span class="st">"../../data/processed-data/worldbank_clean_data_for_ml.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Saved"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved</code></pre>
+</div>
+</div>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>In conclusion, we performed a lot of EDA process in this part. We first did the analysis over the correlation of the different variables and we also do the univariate analysis over the categorical variables. We also had some analysis over the multivariate and bivariate graphs to analyze the features pairing, correlations and so on. We then performed some statistical analysis like Welch t-test,ANOVA and chi-square test. Finally, we do some visualizations over different regions to see the development changing over time and regions. And we also performed the Kurtosis analysis and Log transformation to make the data more robust. Then conducted the data normalization process to normalize the data so that we can have our final version of the dataset into the machine learing model part.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

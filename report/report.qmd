@@ -1,0 +1,306 @@
+---
+title: "Report"
+---
+
+![](../assets/report_1.png)
+
+# A Data-Driven Story of Global Development Patterns
+
+Trying to understand global development means looking at a lot of different pieces—things like income, health care, education, population trends, and even environmental conditions. On their own, each indicator only tells part of the story. But when we put them together and analyze them with modern tools, the bigger picture becomes much clearer.
+
+In our project, we used methods like PCA, t-SNE, and clustering to explore how countries compare to one another. What we found is that, even though countries differ in geography, culture, and history, they still tend to follow some consistent development patterns. These methods helped us see which countries group together, which ones stand out as outliers, and how different development “tiers” form across the world. By letting the data guide us, we can uncover relationships that aren’t immediately obvious and get a deeper understanding of the forces that shape global inequality.
+
+# Data Clean
+
+![](../assets/data_clean.png)
+We performed some feature selection process in the very first stage and then do some feature engineering things as well to reduce the colinearity and make the model more robust. We also analyze the kurtosis and skeness and do the log transformation to avoid the long tail effects. Then we performed the normalization by using the standard scaler to avoid the dominance for some specific features.
+
+### **Dataset Overview:**
+
+The `worldbank_clean_data_for_ml.csv` contains **normalized panel data** spanning 1961–2023 across multiple countries, with 18 variables representing economic, health, demographic, and environmental dimensions.
+
+### **Key Variables for ML Analysis:**
+
+|Variable Category|Specific Variables|Relevance to ML Methods|
+|---|---|---|
+|**Target Variables**|`life_expectancy` (regression), `developed_binary` (binary classification), `region_int` (multiclass)|Supervised learning outcomes|
+|**Economic Features**|`gdp_pc`, `gdp_growth`, `unemployment`, `gdp_total`|Dimensionality reduction input|
+|**Health Indicators**|`immun_dpt`, `under5_mortality`, `maternal_mortality`|Clustering differentiation|
+|**Demographic/Environmental**|`sec_enroll`, `age_65_plus`, `urban_pct`, `electricity_access`, `pm25`, `population`|Feature space for all methods|
+|**Identifiers**|`country`, `year`|Data partitioning and validation|
+
+### **Data Characteristics for ML:**
+
+- **Normalization:** Z-scored features ideal for distance-based methods (K-Means, DBSCAN, PCA)
+    
+- **Mixed Data Types:** Continuous, binary, and categorical targets support diverse learning tasks
+    
+- **Time Dimension:** Enables cross-validation with temporal splits
+    
+- **Missing Values:** Presumed cleaned, ensuring complete-case analysis
+    
+- **Scale Variation:** Large country and year coverage provides statistical power for complex models
+### **Key Features:**
+
+- **Panel Structure:** Multiple countries observed annually.
+    
+- **Global Coverage:** Includes both developed and developing economies.
+    
+- **Normalization:** Most variables are z-scored, allowing comparison across scales.
+    
+- **Time Range:** Over six decades, enabling trend and structural break analysis.
+
+# EDA
+In the EDA part we utilize different techniques to have an overview of the dataset. We performed univariate analysis, bivariate and multivariate analysis as well to dig out the relationship or colinearity of different features in dataset. We performed the correlation heatmap to reduce some features with high colinearity and also find out some interesting relationships between the different feature pairs.
+
+### Key findings
+
+![](../assets/corr_box.png)
+
+From the box plot we showed here, the developed countries and developing countries has different data distributions and the developed countries has more advancement or we can use higher quantity in most of the indicators. The most interesting indicators here is that the electricity access. The developed countries have extremely concentrated data distribution comparing with the developing countries'. This indicates that the developed countries have very powerful electricity nets so that they may have fully access across the whole country. Moreover, the bivariate analysis is quite interesting especially for the relationship between the urbanization and the PM2.5. 
+
+![](../assets/bivariate.png)
+
+The graphs show that the developed countries have more urbanization rate but with much lower PM2.5 in their air. This is quite surprising because the industry can have more air pollution and we usually think that the developed countries have much more air pollution than the developing countries. This suggests the developed countries may focus more on the other kinds of industry like the high tech or service dominant industries rather than the traditional ones.
+
+![](../assets/longrun_trends.png)
+
+This graphs shows the development trends along with the time to show us some interesting insights of two different groups of the countries. The graphs show that although the developing countries are keep growing as expected, the GDP per capita stays the same for decades. This kind of insights show that the countries will develop the health related aspects first in terms of the lowering the mortality and bettering their infrastructure. 
+
+# Unsupervised Learning Analysis of World Bank Development Indicators
+
+## Introduction to Unsupervised Learning on This Dataset
+
+Unsupervised learning works differently from supervised learning. Instead of trying to predict a label or category, it looks for patterns that naturally appear in the data. For our project, this means we aren’t asking, “Which development group does each country belong to?” but rather, “Do any natural development groups exist in the first place?” This approach is especially useful for a large dataset like the World Bank Development Indicators, which includes over 13,000 country-year records from 1961 to 2023.
+
+Global development is complicated, and no single variable—like GDP or life expectancy—tells the whole story. Countries differ across dozens of dimensions, and these factors interact with each other in ways that are hard to see just by looking at raw numbers. It’s nearly impossible for us to visualize this many variables at once, which is where unsupervised learning really helps. These methods can handle high-dimensional data, uncover hidden structures, and reveal clusters or similarities that aren’t obvious at first glance.
+
+In our analysis, we use five unsupervised learning techniques, and each one helps answer a slightly different question. PCA and t-SNE reduce the data’s dimensions so we can visualize how countries relate to each other in a lower-dimensional space. K-Means, DBSCAN, and Hierarchical Clustering then group countries based on their overall patterns, helping us identify development tiers, outlier nations, and broader relationships.
+
+Together, these tools help turn a huge table of numbers into something we can actually interpret. While our supervised learning methods focus on predicting outcomes, our unsupervised methods help us understand how countries naturally organize themselves in the development landscape.
+
+## 2. Research Questions and Model Applications
+
+### PCA: What Are the Fundamental Dimensions of Development?
+
+![](../assets/pca.png)
+
+PCA helps us answer one of the biggest questions in this project: can we simplify global development into just a few key dimensions? Instead of looking at every indicator separately, PCA finds new axes—called principal components—that explain the largest patterns in the data.
+
+Each component is a weighted mix of the original features, and the first one usually captures the strongest pattern. In development data, this first component often looks like a general “level of development” axis, because GDP, life expectancy, education, and infrastructure tend to rise and fall together. The next components capture smaller but still meaningful themes, such as differences in age structure (younger vs. aging populations), environmental stress, or health-system performance independent of wealth.
+
+One of the biggest advantages of PCA is that it tells us how much of the total variation each component explains. If the first two components capture around 70% of the variance, that means we can visualize most of the important information in just a two-dimensional plot. When we map countries in this reduced space, clear patterns often appear: highly developed countries usually sit in one area, many Sub-Saharan African countries cluster in another, and middle-income countries spread across the middle.
+
+PCA also gives us “loadings,” which show how strongly each original variable contributes to each component. For example, if GDP, life expectancy, and electricity access all load heavily on the first component, we learn that these indicators tend to move together globally. In other words, PCA doesn’t just reduce the number of dimensions—it also helps us interpret what those dimensions actually mean.
+
+### t-SNE: How Do Countries Cluster in Non-Linear Ways?
+
+![](../assets/tsne.png)
+
+While PCA helps us understand the big-picture patterns, t-SNE focuses on the small, local relationships that linear methods sometimes miss. The main idea behind t-SNE is simple: countries that are similar in the original high-dimensional dataset should appear close together in the 2D plot. To make this happen, t-SNE stretches and reshapes the space as needed, which allows it to uncover clusters or patterns that aren’t obvious through PCA alone.
+
+The question t-SNE helps us answer is basically, “Which countries are most alike, and how do those similarities look when we put them all in one map?”
+The results can be eye-opening. Countries that sit next to each other geographically might end up far apart if their development paths diverged—like North vs. South Korea. On the other hand, countries that are very far apart can end up close together if their development profiles match—for example, Chile and Poland often show up near one another because of their similar economic transitions.
+
+t-SNE also shows whether development is better described as clear clusters or as a smooth gradient. And by focusing on local structure, it helps us see where common categories like “upper-middle income” or “high income” make sense—and where they might be oversimplifying a more continuous reality. In that way, t-SNE pairs nicely with PCA: PCA gives us the overall shape of the data, and t-SNE shows the fine details.
+
+### K-Means: How Many Development Tiers Exist?
+
+![](../assets/kmeans.png)
+
+K-Means directly addresses a practical question: if we grouped countries purely based on their data, how many development tiers would appear, and which countries would fall into each one?
+
+The algorithm works by dividing countries into K groups so that countries in the same group are as similar as possible. We choose the number of clusters (K), but tools like the elbow plot and silhouette score help us decide what value of K makes the most sense for the data.
+
+K-Means matters because organizations like the World Bank or UN often divide countries into categories for decision-making. Our clustering analysis gives us a way to test whether those official categories match what the data actually shows. Sometimes they line up nicely, which means the categories are meaningful. Other times, K-Means groups countries in surprising ways—for example, placing some “upper-middle income” countries closer to high-income nations, or separating countries that are officially in the same category. These differences can highlight transitional countries and point to where current classifications might need updating.
+
+### DBSCAN: Which Countries Follow Unique Development Paths?
+
+![](../assets/dbsan.png)
+
+DBSCAN takes a different approach than K-Means. Instead of forcing every country into a cluster, it groups together dense areas of data and treats isolated points as outliers. This is helpful because not every country fits neatly into a standard development pattern—some have unique histories, resources, or policies that set them apart.
+
+By identifying outliers, DBSCAN brings attention to interesting cases. For example, very small oil-rich states might have high incomes but different institutional or social structures compared to diversified high-income economies. Rapidly transforming countries, like China or Rwanda, may move so quickly that they don’t sit comfortably in any cluster for long. Conflict-affected countries may also display development patterns very different from peaceful nations.
+
+These outliers are often the stories worth exploring more deeply. They can be examples of remarkable success or areas where development has been particularly challenging. DBSCAN helps us recognize these unique paths instead of forcing them into categories where they don’t belong.
+
+### Hierarchical Clustering: How Does Global Similarity Structure Unfold Over Time?
+
+![](../assets/hc.png)
+
+Hierarchical clustering builds a “family tree” of global development by repeatedly merging the most similar countries or clusters until everything forms one big tree. The resulting dendrogram lets us see not just which countries cluster together, but when they merge. Countries that merge early share strong similarities; countries that only meet at the top of the tree are much more different.
+
+This method lets us explore development at different levels. At a fine level, we might see Scandinavian countries joining together quickly because of their similar institutions and social models. Sub-Saharan African countries may form another branch due to shared development challenges. But hierarchical clustering can also reveal surprising relationships—like former Soviet republics clustering together despite being scattered geographically, or small island nations forming their own group because of shared environmental vulnerabilities.
+
+By cutting the dendrogram at different heights, we can decide how many clusters we want to analyze—from many small clusters to just a few large regions. This flexibility makes hierarchical clustering a great tool for understanding global patterns at multiple scales.
+
+## A Story of Performance: What the Models Revealed Together
+
+When we looked across all of our unsupervised learning results, a clear story began to take shape. Even though every country is unique, many of them follow a few common development paths. PCA shows us the broad global divide between countries with strong economies, institutions, and health systems, and those still working to build them. t-SNE zooms in and highlights pockets of similarity that we might not expect. K-Means turns these patterns into concrete development tiers, while DBSCAN points out the rare cases that don’t fit neatly anywhere. Hierarchical clustering then ties everything together by showing how these relationships unfold from small groups to entire regions.
+
+Together, these methods transform the World Bank data from thousands of numbers into a meaningful narrative—a world where development often follows familiar patterns but still allows for exceptions, surprises, and unique national journeys.
+
+--- 
+
+# Supervised Learning Analysis of World Bank Development Indicators
+
+# **Supervised Learning for Global Development Data**
+
+Supervised learning works by training a model on labeled examples so it can make predictions on new, unseen data. In this part of our project, we use supervised learning to see whether development indicators can predict certain outcomes about countries. Our dataset includes more than 13,000 country-year observations from 217 nations between 1961 and 2023, covering a wide mix of economic, demographic, health, education, environmental, and infrastructure variables.
+
+We focused on three types of prediction problems that each answer a different question.
+
+- **Binary classification:** Can we tell whether a country is high-income or not _without_ using direct economic variables like GDP?
+- **Multiclass classification:** Can a country’s development profile reveal which world region it belongs to?
+- **Regression:** Can we predict a country’s life expectancy using economic, environmental, and health indicators?
+    
+Supervised learning is useful here because it can uncover relationships—linear or non-linear—between these features and the outcomes we care about. To make sure our results were reliable, we standardized all features, split the data into training and test sets, and used stratified sampling for classification tasks to keep class proportions balanced.
+
+For each task, we compared three different modeling approaches:
+
+1. **Linear models** (Logistic Regression and Ridge Regression), which give simple and interpretable baselines.
+2. **Random Forest**, an ensemble method that handles non-linear interactions well.
+3. **Gradient Boosting**, which builds models in stages to reduce errors step-by-step.
+    
+This gave us a broad view of whether simple patterns were enough—or if we needed more flexible models to capture how development actually works.
+
+
+##  **How Each Model Answers a Different Question**
+
+### Binary Classification: Can We Predict Income Level from Health, Education, and Infrastructure?
+
+![](../assets/binaryclassification.png)
+
+Our first task asked whether we could predict whether a country is “High-income” using only health, education, and infrastructure data. We intentionally left out GDP and other direct economic indicators to see whether development outcomes alone could signal national wealth.
+
+We used six features:
+
+- DPT immunization rate
+- Under-5 mortality
+- Maternal mortality
+- Secondary school enrollment
+- Electricity access
+- Urbanization rate
+    
+To evaluate our models, we looked at accuracy, precision, recall, F1 score, and ROC-AUC. ROC-AUC is especially important because it measures how well the model separates high-income from non–high-income countries across all thresholds.
+
+Our Random Forest model achieved an ROC-AUC of **0.9997**, which is extremely close to perfect separation. In other words, health, education, and infrastructure together do a remarkably good job of predicting whether a country is high-income, even without looking at GDP.
+
+### Multiclass Classification: Can Developmental Profiles Reveal Geographic Region?
+
+![](../assets/randomforest.png)
+
+The second task examined whether countries with similar development patterns tend to fall into the same world region. We used the World Bank’s seven regional categories, which are highly imbalanced (for example, North America is only 1.4% of the dataset).
+
+Because of the imbalance, we used multiple F1 score variants—Macro, Micro, and Weighted—along with the confusion matrix to get a full picture of model performance.
+
+Our Random Forest model performed extremely well, achieving:
+
+- **99.89% accuracy**
+- **0.9982 F1-Macro**
+
+Out of 2,735 test cases, the model misclassified only **three**. This tells us that regions do have distinct “development signatures,” and these signatures are strong enough for a model to pick up with almost perfect accuracy.
+
+### Regression: How Accurately Can We Predict Life Expectancy?
+
+![](../assets/regression.png)
+
+For our third task, we switched to a continuous prediction problem: estimating a country’s life expectancy. This is one of the most important metrics in development since it reflects the combined effects of health systems, income, education, infrastructure, environment, and demographics.
+
+We evaluated regression models using RMSE, MAE, and R-squared. These metrics help us understand both the size of prediction errors and how much variation in the data the model explains.
+
+Our Random Forest regressor achieved:
+
+- **R² = 0.98**
+- **RMSE = 1.60 years**
+- **MAE = 0.86 years**
+
+This means our model explains 98% of the variation in life expectancy and typically predicts within **one year**—an extremely strong result for such a complex global outcome.
+
+---
+
+# **Supervised Learning for Global Development Data**
+
+### Why Random Forest Won Across All Tasks
+
+Across every prediction task—binary classification, multiclass classification, and regression—Random Forest consistently outperformed the other models by a wide margin.
+
+This happens because development data is fundamentally non-linear. The effect of one variable often depends on another. For example, increasing electricity access might improve life expectancy much more in countries with high education levels than in places where schooling is limited.
+
+Random Forest captures these interactions naturally by building hundreds of diverse decision trees and combining their predictions. This ensemble approach handles complexity far better than linear models, which assume straight-line relationships between features and outcomes.
+
+Feature importance results also helped us understand which indicators matter most. For life expectancy, electricity access and secondary education together contributed more than 60% of the model’s predictive power—highlighting two especially impactful levers for policy.
+
+
+## Summary
+
+In this part of our project, supervised learning gave us three major insights about global development:
+
+1. **Income level is highly predictable (99% accuracy)** even without direct economic data—health, education, and infrastructure provide strong enough signals on their own.
+2. **Regions are extremely distinguishable (99.8% accuracy)** based solely on development indicators, showing that shared history, institutions, and geography leave measurable fingerprints.
+3. **Life expectancy is predictable within about one year**, with electricity access and secondary education being two of the strongest drivers.
+    
+Across all tasks, Random Forest was the top performer, confirming that development patterns are non-linear and shaped by interactions between variables rather than simple one-directional effects.
+
+Together, these results show how supervised learning can turn complex global data into clear, actionable insights—and how development indicators connect in ways that are both measurable and deeply meaningful.
+
+---
+
+# **Epilogue: What the Data Teaches Us**
+
+## **Three Big Takeaways**
+
+**1. Development leaves clear signals in the data.**  
+Countries tell the truth through their health, education, and infrastructure outcomes—no matter what their GDP or political messaging says. With just a few indicators, machine learning can classify national income levels with almost 99% accuracy. The patterns are that strong.
+
+**2. Geography shapes development, but it doesn’t completely decide it.**  
+Countries in the same region often share similar development paths, but there are always exceptions. Some nations break away from regional trends through policy choices, social investment, or historical shifts. The few mistakes our models made were often the most interesting cases—places that refused to follow the “typical” path of their neighbors.
+
+**3. The recipe for longer lives is surprisingly straightforward.**  
+Two indicators consistently mattered more than anything else: **electricity access and secondary education**. Together, they predicted life expectancy better than a dozen other variables. If development programs focused on just these two foundations, many other outcomes would improve naturally.
+
+## **Important Limitations**
+
+Even though our models performed extremely well, there are several things we need to keep in mind:
+
+- **Correlation isn’t causation.**  
+    Electricity access doesn’t magically extend lifespan—both are part of broader development systems.
+- **Temporal leakage.**  
+    Because countries appear in the dataset over many years, models may learn a country’s “identity” rather than just its features.
+- **Missing pieces.**  
+    Critical factors like governance, inequality, conflict, and cultural norms are only partially captured (or not captured at all) by World Bank indicators.
+- **National averages hide inequalities.**  
+    A country with a high life expectancy may still have large gaps between rural and urban populations or between different socioeconomic groups.
+    
+These limitations remind us that even strong models don’t tell the whole story.
+
+## **A Call to Action**
+
+If we can predict a country’s income level, region, and life expectancy with almost perfect accuracy using only a few indicators, then we also know **exactly which levers matter most**.
+
+A clearer picture emerges:
+
+- **Electrify.**  
+    Access to reliable electricity is the backbone of modern economic and social development.
+- **Educate.**  
+    Secondary schooling changes everything—from health outcomes to long-term economic growth.
+- **Protect mothers.**  
+    Maternal mortality is both a warning sign and a guide; improving maternal health strengthens entire systems.
+
+The data gives us a roadmap. The question that remains is whether we, as a global community, will follow it.
+
+---
+
+## References
+
+World Bank. (2024). *World Development Indicators*. https://databank.worldbank.org/source/world-development-indicators
+
+Jolliffe, I. T., & Cadima, J. (2016). Principal Component Analysis: A Review and Recent Developments. *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202. https://doi.org/10.1098/rsta.2015.0202
+
+van der Maaten, L., & Hinton, G. (2008). Visualizing Data using t-SNE. *Journal of Machine Learning Research*, 9, 2579-2605. https://jmlr.org/papers/v9/vandermaaten08a.html
+
+MacQueen, J. (1967). Some Methods for Classification and Analysis of Multivariate Observations. *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, 1, 281-297.
+
+Ester, M., Kriegel, H. P., Sander, J., & Xu, X. (1996). A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise. *Proceedings of the Second International Conference on Knowledge Discovery and Data Mining*, 226-231.
+
+Murtagh, F., & Contreras, P. (2012). Algorithms for Hierarchical Clustering: An Overview. *Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery*, 2(1), 86-97. https://doi.org/10.1002/widm.53

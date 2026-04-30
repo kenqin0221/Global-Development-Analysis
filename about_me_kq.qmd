@@ -1,0 +1,85 @@
+---
+title: "About Me — Ken Qin"
+---
+
+![](assets/kq_photo.png){width="260"}
+
+# **👋 About Me**
+
+I am a data analyst and business strategist with experience in SaaS operations, digital product development, and data-driven decision making across leading technology companies in China. I am currently pursuing a **Master of Data Science and Analytics at Georgetown University**, where I focus on statistical modeling, machine learning, and data engineering.  
+
+My background combines **business analytics**, **technical expertise**, and **cross-functional collaboration**, enabling me to bridge the gap between product, engineering, and business teams.
+
+---
+
+# **🎓 Education**
+
+### **Georgetown University** — Washington, DC  
+**M.S. in Data Science and Analytics** _(Aug 2025 – Present)_  
+Key Coursework: SQL & Business Intelligence, Modeling & Analytics, Advanced Spreadsheet Modeling, Business Statistics with R, Web Analytics.
+
+---
+
+### **Tulane University** — New Orleans, LA  
+**M.S. in Business Analysis** _(Sep 2020 – Jun 2021)_  
+Key Coursework: Statistical Modeling, Data Visualization, Business Intelligence, Analytics Strategy.
+
+---
+
+### **University of California, Irvine** — Irvine, CA  
+**B.S. in Mathematics** _(Sep 2016 – Jun 2020)_  
+Relevant Courses: Linear Algebra, Numerical Analysis, Differential Equations, Introductory Programming, Data Science, Probability & Stochastic Processes.
+
+---
+
+# **💼 Professional Experience**
+
+### **Alibaba Group — International Core Business Unit (ICBU)**  - Hangzhou, China  
+
+**Data Analyst, SaaS Business Department** _(Feb 2024 – Jul 2025)_
+
+- Performed customer data mining, segmentation, and behavioral analysis to support marketing and product strategy.  
+- Built statistical models and conducted correlation analysis for cross-selling and customer retention initiatives.  
+- Collaborated with business and product teams to design data-driven operational plans.
+
+---
+
+### **Ant Group (Alipay Business Line)** — Hangzhou, China  
+
+#### **Team Leader & Business Analyst** _(Feb 2023 – Dec 2023)_
+- Led a 4-member analytics team to gather business requirements, develop KPIs, and support product roadmap decisions.  
+- Coordinated across product, engineering, and algorithm teams to deliver data-informed solutions.  
+
+#### **Data Analyst** _(Sep 2022 – Feb 2023)_
+- Applied analytical insights in forecasting, performance monitoring, and opportunity assessment.  
+- Identified high-impact business levers and contributed to strategic planning.  
+
+#### **Policy Data Analyst** _(Sep 2021 – May 2022)_
+- Conducted financial modeling, business planning, and profitability analysis.  
+- Evaluated operational risks and recommended improvements to business processes.  
+
+#### **User Operations Intern** _(Jun 2021 – Sep 2021)_
+- Analyzed user behavior patterns within Alipay to improve conversion and retention.  
+- Designed and implemented user operation campaigns based on data insights.
+
+---
+
+### **Yichang Gaodi Commodity Co., Ltd.**  
+Yichang, China  
+**Logistics Intern** _(Jul 2017 – Sep 2017)_
+
+- Managed warehouse inventory records and updated logistics data systems.  
+- Built Excel-based sales and stock reports to assist procurement decisions.
+
+---
+
+# **🔧 Skills Snapshot**
+
+- **Programming:** Python, R, SQL  
+- **Data Skills:** Machine learning, statistical modeling, data visualization, feature engineering  
+- **Tools:** Pandas, scikit-learn, Tableau, Excel, Git  
+- **Business Competencies:** Market analysis, product operations, forecasting, KPI development  
+- **Languages:** English, Chinese (native)
+
+---
+

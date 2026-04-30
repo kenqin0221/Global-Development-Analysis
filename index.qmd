@@ -1,0 +1,200 @@
+---
+title: "Global Development Analysis"
+---
+
+![](assets/home_page.png)
+
+### Introduction
+
+Every country develops in its own way. Some experience fast economic growth and aging populations, while others have younger communities, health challenges, or environmental pressures that shape everyday life. Even though these stories seem very different, they often follow shared patterns once we look at the data side by side.
+
+In this project, we use over twenty indicators related to the economy, health, and demographics to see whether countries naturally group into different “development levels.” Instead of assuming categories like “developed” or “developing,” we wanted to see how the data itself organizes the world.
+
+To do this, we applied a mix of dimensionality-reduction and clustering methods. PCA helped us simplify the dataset into a few main dimensions that explain most of the variation between countries. t-SNE gave us a more flexible, nonlinear view that highlights which countries look similar—even when they are far apart geographically. Then, using clustering methods like K-Means, DBSCAN, and Hierarchical Clustering, we grouped countries into development tiers, identified unusual cases, and tracked how similarities form step by step.
+
+
+Altogether, these tools give us a clearer picture of global development patterns. Some results match what we might expect, but there are also surprising relationships that challenge simple labels. By letting the data guide the story, we get a more honest view of how countries relate to one another within the wider landscape of global inequality.
+
+
+# **Research Proposal: Determinants of Global Life Expectancy Using Socioeconomic, Health, and Environmental Indicators (1961–2023)**
+
+## 1. Motivation
+
+Life expectancy is one of the easiest ways to understand how well a country is doing, because it brings together the effects of health systems, economic conditions, environmental quality, and social stability. Even though life expectancy has risen around the world over the last sixty years, there are still big differences between regions. Understanding what drives these gaps can help governments design better health policies and make progress toward the Sustainable Development Goals.
+
+For this study, we use a large World Bank dataset covering 1961–2023 to explore how factors like **economic growth**, **healthcare access**, **population structure**, and **environmental conditions** relate to life expectancy over time. Our goal is to see which indicators matter most and whether the key drivers look the same across different parts of the world. By combining machine-learning tools with basic econometric techniques, we hope to uncover both broad global trends and regional differences that can help explain why some countries have gained more years of life than others.
+
+---
+
+## 2. Dataset Explanation
+
+### **Dataset Overview:**
+
+The `worldbank_clean_data_for_ml.csv` contains **normalized panel data** spanning 1961–2023 across multiple countries, with 18 variables representing economic, health, demographic, and environmental dimensions.
+
+### **Key Variables for ML Analysis:**
+
+|Variable Category|Specific Variables|Relevance to ML Methods|
+|---|---|---|
+|**Target Variables**|`life_expectancy` (regression), `developed_binary` (binary classification), `region_int` (multiclass)|Supervised learning outcomes|
+|**Economic Features**|`gdp_pc`, `gdp_growth`, `unemployment`, `gdp_total`|Dimensionality reduction input|
+|**Health Indicators**|`immun_dpt`, `under5_mortality`, `maternal_mortality`|Clustering differentiation|
+|**Demographic/Environmental**|`sec_enroll`, `age_65_plus`, `urban_pct`, `electricity_access`, `pm25`, `population`|Feature space for all methods|
+|**Identifiers**|`country`, `year`|Data partitioning and validation|
+
+### **Data Characteristics for ML:**
+
+- **Normalization:** Z-scored features ideal for distance-based methods (K-Means, DBSCAN, PCA)
+    
+- **Mixed Data Types:** Continuous, binary, and categorical targets support diverse learning tasks
+    
+- **Time Dimension:** Enables cross-validation with temporal splits
+    
+- **Missing Values:** Presumed cleaned, ensuring complete-case analysis
+    
+- **Scale Variation:** Large country and year coverage provides statistical power for complex models
+### **Key Features:**
+
+- **Panel Structure:** Multiple countries observed annually.
+    
+- **Global Coverage:** Includes both developed and developing economies.
+    
+- **Normalization:** Most variables are z-scored, allowing comparison across scales.
+    
+- **Time Range:** Over six decades, enabling trend and structural break analysis.
+
+---
+
+## 3. Research Questions
+
+### **1. PCA (Principal Component Analysis)**
+
+**Research Question:**  
+Can we reduce 20+ development indicators into a few underlying dimensions that explain most of the differences between countries?
+
+- **What PCA does:**  
+    PCA finds combinations of variables (like `gdp_pc`, `sec_enroll`, `health_exp_pc`, `life_expectancy`) that explain the most variation in the data.
+
+- **Expected outcome:**  
+    We may see that the first principal component represents something like “overall socio-economic development,” while the second picks up on health or demographic structure (such as `age_65_plus` or `urban_pct`). This makes the dataset easier to visualize and interpret.
+    
+
+---
+
+### **2. t-SNE (Dimensionality Reduction for Visualization)**
+
+**Research Question:**  
+What is the _non-linear_ structure of countries when we look at all development indicators together? Do they form smooth gradients or clear groupings?
+
+- **What t-SNE does:**  
+    t-SNE helps us project high-dimensional data into 2D or 3D in a way that keeps similar countries close together.    
+    
+- **Expected outcome:**  
+    We can create a “development similarity map” that shows how countries cluster naturally. We may also find unexpected neighbors—for example, a middle-income country with unusually strong health outcomes appearing closer to high-income groups.
+    
+
+---
+
+### **3. K-Means Clustering**
+
+**Research Question:**  
+Can we divide countries into a set number of “development tiers” based on their overall profiles?
+
+- **What K-Means does:**  
+    It groups observations into `k` clusters by minimizing variance within each cluster.
+
+
+- **Expected outcome:**  
+    We might find clusters such as:
+    - **Tier 1:** Advanced and aging economies
+    - **Tier 2:** Emerging and industrializing regions
+    - **Tier 3:** Countries facing significant developmental challenges
+    This gives a simple, data-driven way to identify broad global tiers.
+    
+
+---
+
+### **4. DBSCAN (Density-Based Clustering)**
+
+**Research Question:**  
+Which countries stand out as true outliers, and are there small groups that form unique “micro-clusters”?
+
+- **What DBSCAN does:**  
+    It identifies dense clusters and labels countries in sparse regions as outliers. Unlike K-Means, it doesn’t require choosing a fixed number of clusters.
+    
+- **Expected outcome:**  
+    We may detect groups like **oil-rich countries with high GDP but mixed human-development outcomes**, or countries with surprisingly high life expectancy relative to GDP. DBSCAN is especially useful for revealing unusual or unique development patterns.
+    
+---
+
+### **5. Hierarchical Clustering**
+
+**Research Question:**  
+How do countries group together step-by-step, and what does the “development family tree” look like?
+
+- **What it does:**  
+    It creates a dendrogram that shows how countries merge from very specific pairings to broad regional or global clusters.
+
+- **Expected outcome:**  
+    The dendrogram helps answer questions like “Which countries are most similar?” and “At what point do certain regions separate from others?” It gives a taxonomy of development relationships.
+    
+---
+
+### **6. Binary Classification Metrics**
+
+
+**Research Question:**  
+Can we predict whether a country is **high-income or not** based on health, education, and infrastructure indicators?
+
+- **Model:**  
+    A binary classifier (Logistic Regression, Random Forest, etc.) using features such as `life_expectancy`, `sec_enroll`, `electricity_access`, and `gini`.
+    
+- **Metrics to use:**  
+    **Precision, Recall, F1-Score, ROC-AUC.**  
+    AUC shows how well the model separates the two groups. Precision and recall help us understand how reliable and complete the predictions are.
+    
+
+---
+
+### **7. Multiclass Classification Metrics**
+
+**Research Question:**  
+Can we predict a country’s **region** (e.g., South Asia, Sub-Saharan Africa, Europe & Central Asia) using the development indicators?
+
+- **Model:**  
+    A multiclass classifier using all available socio-economic features.
+    
+- **Metrics to use:**  
+    **Confusion Matrix, Macro/Micro F1, Cohen’s Kappa.**  
+    A confusion matrix shows which regions tend to be misclassified. Macro-F1 is especially important when some regions have fewer countries than others.
+    
+---
+
+### **8. Regression Metrics**
+
+
+**Research Question:**  
+How accurately can we predict a country’s **life expectancy** from economic, health, environmental, and education indicators?
+
+- **Model:**  
+    A regression model such as Linear Regression or Gradient Boosting.
+    
+- **Metrics to use:**
+    - **R-squared:** How much of the variation in life expectancy our model explains.
+    - **MAE:** On average, how many years our predictions are off.
+    - **RMSE:** Highlights larger mistakes that might occur for countries with unstable conditions.
+
+
+---
+
+# References
+
+- **World Bank Open Data.** _World Development Indicators (WDI)._ Retrieved from: [https://data.worldbank.org](https://data.worldbank.org)
+    
+- **van der Maaten, L., & Hinton, G.** (2008). _Visualizing data using t-SNE._ _Journal of Machine Learning Research_, 9, 2579–2605.
+    
+- **MacQueen, J.** (1967). _Some methods for classification and analysis of multivariate observations._ In _Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability_ (pp. 281–297).
+    
+- **Ester, M., Kriegel, H.-P., Sander, J., & Xu, X.** (1996). _A density-based algorithm for discovering clusters in large spatial databases with noise (DBSCAN)._ In _Proceedings of the Second ACM SIGKDD Conference on Knowledge Discovery and Data Mining_ (pp. 226–231).
+    
+- **Ward, J. H.** (1963). _Hierarchical grouping to optimize an objective function._ _Journal of the American Statistical Association_, 58(301), 236–244.

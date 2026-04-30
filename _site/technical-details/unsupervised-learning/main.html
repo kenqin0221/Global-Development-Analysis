@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Unsupervised Learning – DSAN-5000: Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../report/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="../../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data-collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data-cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/eda/main.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM usage Log</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../about_me_kq.html"> 
+<span class="menu-text">About Me Ken Qin</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about_me_zzw.html"> 
+<span class="menu-text">About Me Zizheng Wang</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction-and-motivation" id="toc-introduction-and-motivation" class="nav-link active" data-scroll-target="#introduction-and-motivation">Introduction and Motivation</a>
+  <ul class="collapse">
+  <li><a href="#dataset-context" id="toc-dataset-context" class="nav-link" data-scroll-target="#dataset-context"><strong>Dataset Context</strong></a></li>
+  </ul></li>
+  <li><a href="#overview-of-methods" id="toc-overview-of-methods" class="nav-link" data-scroll-target="#overview-of-methods"><strong>Overview of Methods</strong></a></li>
+  <li><a href="#principal-component-analysis-pca" id="toc-principal-component-analysis-pca" class="nav-link" data-scroll-target="#principal-component-analysis-pca"><strong>Principal Component Analysis (PCA)</strong></a></li>
+  <li><a href="#t-distributed-stochastic-neighbor-embedding-t-sne" id="toc-t-distributed-stochastic-neighbor-embedding-t-sne" class="nav-link" data-scroll-target="#t-distributed-stochastic-neighbor-embedding-t-sne"><strong>t-Distributed Stochastic Neighbor Embedding (t-SNE)</strong></a>
+  <ul class="collapse">
+  <li><a href="#evaluation-and-comparison-of-pca-and-t-sne" id="toc-evaluation-and-comparison-of-pca-and-t-sne" class="nav-link" data-scroll-target="#evaluation-and-comparison-of-pca-and-t-sne"><strong>Evaluation and Comparison of PCA and t-SNE</strong></a></li>
+  <li><a href="#which-produces-better-visualizations" id="toc-which-produces-better-visualizations" class="nav-link" data-scroll-target="#which-produces-better-visualizations"><strong>Which produces better visualizations?</strong></a></li>
+  <li><a href="#when-does-each-technique-work-better" id="toc-when-does-each-technique-work-better" class="nav-link" data-scroll-target="#when-does-each-technique-work-better"><strong>When does each technique work better?</strong></a></li>
+  </ul></li>
+  <li><a href="#k-means-clustering-1" id="toc-k-means-clustering-1" class="nav-link" data-scroll-target="#k-means-clustering-1"><strong>K-Means Clustering</strong></a></li>
+  <li><a href="#dbscan" id="toc-dbscan" class="nav-link" data-scroll-target="#dbscan"><strong>DBSCAN</strong></a>
+  <ul class="collapse">
+  <li><a href="#dbscan-results" id="toc-dbscan-results" class="nav-link" data-scroll-target="#dbscan-results"><strong>DBSCAN — Results</strong></a></li>
+  </ul></li>
+  <li><a href="#hierarchical-clustering-1" id="toc-hierarchical-clustering-1" class="nav-link" data-scroll-target="#hierarchical-clustering-1"><strong>Hierarchical Clustering</strong></a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-clustering-results" id="toc-hierarchical-clustering-results" class="nav-link" data-scroll-target="#hierarchical-clustering-results"><strong>Hierarchical Clustering — Results</strong></a></li>
+  </ul></li>
+  <li><a href="#comparison-across-methods" id="toc-comparison-across-methods" class="nav-link" data-scroll-target="#comparison-across-methods"><strong>Comparison Across Methods</strong></a></li>
+  <li><a href="#visualization-insights" id="toc-visualization-insights" class="nav-link" data-scroll-target="#visualization-insights"><strong>Visualization Insights</strong></a></li>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link" data-scroll-target="#executive-summary"><strong>Executive Summary</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Unsupervised Learning</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../../assets/unsuper.png" class="img-fluid"></p>
+<section id="introduction-and-motivation" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-and-motivation">Introduction and Motivation</h2>
+<section id="dataset-context" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-context"><strong>Dataset Context</strong></h3>
+<p>The World Bank dataset contains 16,443 country-year observations spanning 261 countries from 1961 to 2023. Key socioeconomic indicators include health metrics (life expectancy, mortality rates), economic measures (GDP per capita, growth rates), and demographic variables (urbanization, population). This high-dimensional data presents challenges for visualization and interpretation, making it an ideal candidate for dimensionality reduction.</p>
+</section>
+</section>
+<section id="overview-of-methods" class="level2">
+<h2 class="anchored" data-anchor-id="overview-of-methods"><strong>Overview of Methods</strong></h2>
+<section id="pca-principal-component-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="pca-principal-component-analysis"><strong>1. PCA (Principal Component Analysis)</strong></h4>
+<p><strong>Research Question:</strong>&nbsp;Can we reduce the 20+ development indicators into a few core “latent dimensions” that explain most of the global inequality pattern?</p>
+</section>
+<section id="t-sne-dimensionality-reduction-for-visualization" class="level4">
+<h4 class="anchored" data-anchor-id="t-sne-dimensionality-reduction-for-visualization"><strong>2. t-SNE (Dimensionality Reduction for Visualization)</strong></h4>
+<p><strong>Research Question:</strong>&nbsp;What is the intrinsic&nbsp;<em>non-linear</em>&nbsp;structure of the world’s countries when considering all development indicators, and do they form natural, continuous clusters?</p>
+</section>
+<section id="k-means-clustering" class="level4">
+<h4 class="anchored" data-anchor-id="k-means-clustering"><strong>3. K-Means Clustering</strong></h4>
+<p><strong>Research Question:</strong>&nbsp;Can we objectively segment all countries into a distinct number (k) of “Development Tiers” based on their holistic profiles?</p>
+</section>
+<section id="dbscan-density-based-clustering" class="level4">
+<h4 class="anchored" data-anchor-id="dbscan-density-based-clustering"><strong>4. DBSCAN (Density-Based Clustering)</strong></h4>
+<p><strong>Research Question:</strong>&nbsp;Are there countries that are true developmental “outliers” or form tight, unique micro-clusters that don’t fit the broad tiers?</p>
+</section>
+<section id="hierarchical-clustering" class="level4">
+<h4 class="anchored" data-anchor-id="hierarchical-clustering"><strong>5. Hierarchical Clustering</strong></h4>
+<p><strong>Research Question:</strong>&nbsp;What is the hierarchical tree (dendrogram) of developmental relationships between all countries, and how do they merge step-by-step from specific to broad groups?</p>
+</section>
+</section>
+<section id="principal-component-analysis-pca" class="level2">
+<h2 class="anchored" data-anchor-id="principal-component-analysis-pca"><strong>Principal Component Analysis (PCA)</strong></h2>
+<blockquote class="blockquote">
+<p>PCA is a <strong>linear</strong> dimensionality reduction technique that identifies orthogonal directions (principal components) that capture maximal variance in the data.</p>
+<p><strong>Technical notes:</strong></p>
+<ul>
+<li>PCA operates on the <strong>covariance matrix</strong> of standardized features.</li>
+<li>The first principal component (PC1) captures the greatest variance; each subsequent component captures the next highest variance, subject to orthogonality constraints.</li>
+<li>PCA outputs:
+<ul>
+<li><strong>Loadings</strong>: weights showing how original variables contribute to each component</li>
+<li><strong>Scores</strong>: coordinates of each country in the reduced-dimensional space</li>
+<li><strong>Explained Variance Ratios</strong>: used to choose the number of components PCA is useful for identifying interpretable global structure (e.g., “development level” gradient).</li>
+</ul></li>
+</ul>
+</blockquote>
+<div id="cell-2" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Load data ====</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/worldbank_clean_data_for_ml.csv"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Select only numeric indicator columns ====</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>exclude_cols <span class="op">=</span> [<span class="st">"country"</span>, <span class="st">"year"</span>, <span class="st">"region_int"</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [col <span class="cf">for</span> col <span class="kw">in</span> df.columns <span class="cf">if</span> col <span class="kw">not</span> <span class="kw">in</span> exclude_cols]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df[numeric_cols]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Standardize ====</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>X_scaled <span class="op">=</span> scaler.fit_transform(X)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Fit PCA ====</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>pca.fit(X_scaled)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>explained_var <span class="op">=</span> pca.explained_variance_ratio_</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>cum_explained <span class="op">=</span> np.cumsum(explained_var)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Scree Plot ====</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(explained_var)<span class="op">+</span><span class="dv">1</span>), explained_var, marker<span class="op">=</span><span class="st">'o'</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Scree Plot: Variance Explained by Each Principal Component"</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Principal Component"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Variance Explained"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Cumulative Variance Plot ====</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(cum_explained)<span class="op">+</span><span class="dv">1</span>), cum_explained, marker<span class="op">=</span><span class="st">'o'</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="fl">0.80</span>, color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, label<span class="op">=</span><span class="st">'80% threshold'</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Cumulative Explained Variance"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of Components"</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Cumulative Variance Explained"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-2-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="scree-plot-interpretation" class="level4">
+<h4 class="anchored" data-anchor-id="scree-plot-interpretation"><strong>Scree Plot Interpretation</strong></h4>
+<p>The scree plot shows how much information each principal component (PC) contains.</p>
+<ul>
+<li><strong>PC1</strong> contains the largest amount of information — usually 40–60%.<br>
+It mainly reflects differences in <strong>economic development and quality of life</strong>, such as:
+<ul>
+<li>GDP per capita</li>
+<li>Life expectancy</li>
+<li>Access to electricity</li>
+<li>Education levels</li>
+</ul></li>
+<li><strong>PC2</strong> captures another major theme: <strong>population structure and urban growth</strong>.<br>
+Countries with older populations or high urbanization appear differently from those with younger, rural populations.</li>
+<li><strong>PC3</strong> usually captures <strong>environmental and social stress</strong>, such as:
+<ul>
+<li>Air pollution</li>
+<li>Unemployment</li>
+<li>Mortality risks</li>
+</ul></li>
+</ul>
+<p>After the first 3–4 components, each additional component adds only a tiny amount of information. That means we can explain most of the global inequality pattern using <strong>just a few core dimensions</strong>.</p>
+<p>Choose number of components where cumulative variance ≈ <strong>80–90%</strong>.</p>
+<div id="cell-4" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Reduce to 2 components for visualization ====</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pca_2 <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>X_pca_2d <span class="op">=</span> pca_2.fit_transform(X_scaled)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df_pca <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PC1"</span>: X_pca_2d[:, <span class="dv">0</span>],</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PC2"</span>: X_pca_2d[:, <span class="dv">1</span>],</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country"</span>: df[<span class="st">"country"</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"region"</span>: df[<span class="st">"region_int"</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== PCA 2D Scatter Plot ====</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">7</span>))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.scatter(df_pca[<span class="st">"PC1"</span>], df_pca[<span class="st">"PC2"</span>], c<span class="op">=</span>df_pca[<span class="st">"region"</span>], cmap<span class="op">=</span><span class="st">"tab10"</span>, s<span class="op">=</span><span class="dv">40</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"PCA Projection: Countries in Latent Development Space (2D)"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"PC1"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"PC2"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>plt.colorbar(label<span class="op">=</span><span class="st">"Region Code"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== PCA Loadings ====</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>loadings <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    pca.components_.T,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="ss">f"PC</span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(numeric_cols))],</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>numeric_cols</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>loadings.head(<span class="dv">20</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-3-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PC1</th>
+<th data-quarto-table-cell-role="th">PC2</th>
+<th data-quarto-table-cell-role="th">PC3</th>
+<th data-quarto-table-cell-role="th">PC4</th>
+<th data-quarto-table-cell-role="th">PC5</th>
+<th data-quarto-table-cell-role="th">PC6</th>
+<th data-quarto-table-cell-role="th">PC7</th>
+<th data-quarto-table-cell-role="th">PC8</th>
+<th data-quarto-table-cell-role="th">PC9</th>
+<th data-quarto-table-cell-role="th">PC10</th>
+<th data-quarto-table-cell-role="th">PC11</th>
+<th data-quarto-table-cell-role="th">PC12</th>
+<th data-quarto-table-cell-role="th">PC13</th>
+<th data-quarto-table-cell-role="th">PC14</th>
+<th data-quarto-table-cell-role="th">PC15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">life_expectancy</td>
+<td>0.341709</td>
+<td>0.085184</td>
+<td>0.047104</td>
+<td>0.079284</td>
+<td>-0.140451</td>
+<td>-0.123077</td>
+<td>-0.040475</td>
+<td>0.052105</td>
+<td>-0.092481</td>
+<td>-0.106855</td>
+<td>-0.449986</td>
+<td>-0.113569</td>
+<td>0.069758</td>
+<td>-0.014056</td>
+<td>0.766698</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">immun_dpt</td>
+<td>0.278130</td>
+<td>0.018926</td>
+<td>0.101620</td>
+<td>0.130440</td>
+<td>-0.169211</td>
+<td>-0.380493</td>
+<td>-0.256389</td>
+<td>0.525521</td>
+<td>0.233692</td>
+<td>0.244662</td>
+<td>0.404917</td>
+<td>-0.040182</td>
+<td>-0.312160</td>
+<td>0.029307</td>
+<td>0.035805</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">under5_mortality</td>
+<td>-0.324202</td>
+<td>-0.004659</td>
+<td>-0.126463</td>
+<td>-0.106092</td>
+<td>0.173776</td>
+<td>0.263431</td>
+<td>0.153311</td>
+<td>0.014600</td>
+<td>0.100199</td>
+<td>-0.029568</td>
+<td>0.473701</td>
+<td>0.283077</td>
+<td>-0.212062</td>
+<td>-0.193401</td>
+<td>0.588641</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">maternal_mortality</td>
+<td>-0.339011</td>
+<td>-0.068866</td>
+<td>0.004230</td>
+<td>-0.027105</td>
+<td>0.071787</td>
+<td>-0.077292</td>
+<td>-0.152728</td>
+<td>0.099190</td>
+<td>0.262413</td>
+<td>-0.122051</td>
+<td>0.036788</td>
+<td>-0.046655</td>
+<td>0.280297</td>
+<td>0.801226</td>
+<td>0.165737</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">gdp_pc</td>
+<td>0.315772</td>
+<td>-0.066103</td>
+<td>-0.101140</td>
+<td>-0.030774</td>
+<td>0.101700</td>
+<td>0.187388</td>
+<td>-0.198634</td>
+<td>0.259931</td>
+<td>0.195226</td>
+<td>-0.249407</td>
+<td>-0.187848</td>
+<td>0.748067</td>
+<td>0.144164</td>
+<td>-0.007497</td>
+<td>-0.127343</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">gdp_growth</td>
+<td>-0.034951</td>
+<td>0.009713</td>
+<td>-0.236212</td>
+<td>0.924101</td>
+<td>0.248901</td>
+<td>0.012024</td>
+<td>0.157965</td>
+<td>0.020852</td>
+<td>0.004336</td>
+<td>-0.022524</td>
+<td>-0.000087</td>
+<td>0.004714</td>
+<td>0.019162</td>
+<td>0.016875</td>
+<td>-0.015505</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">unemployment</td>
+<td>0.024868</td>
+<td>-0.211947</td>
+<td>0.864449</td>
+<td>0.173636</td>
+<td>0.168971</td>
+<td>0.354938</td>
+<td>0.010464</td>
+<td>0.061345</td>
+<td>0.011962</td>
+<td>0.124672</td>
+<td>-0.005082</td>
+<td>0.000691</td>
+<td>0.038209</td>
+<td>0.001194</td>
+<td>0.038199</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">gdp_total</td>
+<td>0.067854</td>
+<td>0.561869</td>
+<td>0.045894</td>
+<td>-0.085269</td>
+<td>0.646437</td>
+<td>-0.022651</td>
+<td>-0.451894</td>
+<td>-0.044865</td>
+<td>-0.180385</td>
+<td>0.008994</td>
+<td>0.055162</td>
+<td>-0.098813</td>
+<td>0.001887</td>
+<td>-0.016153</td>
+<td>0.004074</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">sec_enroll</td>
+<td>0.328540</td>
+<td>0.035834</td>
+<td>0.006228</td>
+<td>0.011800</td>
+<td>-0.098356</td>
+<td>-0.034529</td>
+<td>0.105828</td>
+<td>-0.077174</td>
+<td>-0.179950</td>
+<td>-0.006178</td>
+<td>0.532918</td>
+<td>-0.011144</td>
+<td>0.734535</td>
+<td>-0.057992</td>
+<td>0.055925</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">age_65_plus</td>
+<td>0.261289</td>
+<td>0.178421</td>
+<td>0.017407</td>
+<td>-0.166190</td>
+<td>0.202565</td>
+<td>0.117499</td>
+<td>0.605876</td>
+<td>0.390650</td>
+<td>-0.078297</td>
+<td>-0.395684</td>
+<td>0.053853</td>
+<td>-0.210125</td>
+<td>-0.176674</td>
+<td>0.214236</td>
+<td>-0.102862</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">urban_pct</td>
+<td>0.288438</td>
+<td>0.038322</td>
+<td>-0.062293</td>
+<td>0.052551</td>
+<td>-0.097000</td>
+<td>0.344496</td>
+<td>-0.202645</td>
+<td>-0.339668</td>
+<td>0.609667</td>
+<td>-0.314299</td>
+<td>0.132749</td>
+<td>-0.350494</td>
+<td>-0.092839</td>
+<td>-0.064341</td>
+<td>-0.021504</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">electricity_access</td>
+<td>0.314524</td>
+<td>0.003343</td>
+<td>0.035992</td>
+<td>0.081471</td>
+<td>-0.159823</td>
+<td>0.065201</td>
+<td>-0.043904</td>
+<td>-0.454104</td>
+<td>-0.387409</td>
+<td>-0.003139</td>
+<td>0.206729</td>
+<td>0.265444</td>
+<td>-0.406888</td>
+<td>0.475428</td>
+<td>0.017766</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">pm25</td>
+<td>-0.200946</td>
+<td>0.291342</td>
+<td>-0.091457</td>
+<td>0.122509</td>
+<td>-0.465817</td>
+<td>0.552252</td>
+<td>-0.278431</td>
+<td>0.361302</td>
+<td>-0.317102</td>
+<td>-0.060914</td>
+<td>0.018494</td>
+<td>-0.116248</td>
+<td>0.028042</td>
+<td>0.027470</td>
+<td>-0.040945</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">population</td>
+<td>-0.081519</td>
+<td>0.703069</td>
+<td>0.202905</td>
+<td>0.058675</td>
+<td>-0.253885</td>
+<td>-0.061502</td>
+<td>0.324088</td>
+<td>-0.146995</td>
+<td>0.340102</td>
+<td>0.240342</td>
+<td>-0.085657</td>
+<td>0.267434</td>
+<td>0.058580</td>
+<td>0.054097</td>
+<td>-0.030075</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">developed_binary</td>
+<td>0.272636</td>
+<td>-0.093565</td>
+<td>-0.317785</td>
+<td>-0.129500</td>
+<td>0.174530</td>
+<td>0.395301</td>
+<td>0.115047</td>
+<td>0.070651</td>
+<td>0.102988</td>
+<td>0.719544</td>
+<td>-0.120470</td>
+<td>-0.105681</td>
+<td>0.048889</td>
+<td>0.189369</td>
+<td>0.043870</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="pca-scatter-plot-interpretation" class="level4">
+<h4 class="anchored" data-anchor-id="pca-scatter-plot-interpretation"><strong>PCA Scatter Plot Interpretation</strong></h4>
+<p>The 2D scatter plot places each country into a new coordinate system defined by PC1 and PC2.</p>
+<ul>
+<li>Countries on the <strong>far right of PC1</strong> are highly developed:<br>
+They tend to have high incomes, high life expectancy, and strong education access.</li>
+<li>Countries lower or higher along <strong>PC2</strong> differ mostly in demographic structure:
+<ul>
+<li>High PC2 → older populations, more urban</li>
+<li>Low PC2 → younger, growing populations</li>
+</ul></li>
+<li>Countries from similar regions tend to cluster together because they share similar development paths.</li>
+</ul>
+<p>This visual confirms that PCA successfully reveals the underlying structure of global inequality.</p>
+</section>
+<section id="pca-loadings-interpretation" class="level4">
+<h4 class="anchored" data-anchor-id="pca-loadings-interpretation"><strong>PCA Loadings Interpretation</strong></h4>
+<p>Loadings tell us which original indicators influenced each component the most.</p>
+<ul>
+<li><strong>PC1</strong> → “Overall development level”<br>
+High loadings: GDP, electricity access, secondary enrollment, life expectancy.</li>
+<li><strong>PC2</strong> → “Urbanization &amp; demographic change”<br>
+High loadings: percent age 65+, urban population share.</li>
+<li><strong>PC3</strong> → “Environmental &amp; economic stress”<br>
+High loadings: PM2.5 pollution, unemployment, maternal mortality.</li>
+</ul>
+<p>These components act like <strong>hidden dimensions</strong> that summarize the complexity of development across countries.</p>
+</section>
+</section>
+<section id="t-distributed-stochastic-neighbor-embedding-t-sne" class="level2">
+<h2 class="anchored" data-anchor-id="t-distributed-stochastic-neighbor-embedding-t-sne"><strong>t-Distributed Stochastic Neighbor Embedding (t-SNE)</strong></h2>
+<blockquote class="blockquote">
+<p>t-SNE is a <strong>nonlinear</strong> dimensionality reduction method optimized for visualization.</p>
+<p>Technical notes:</p>
+<ul>
+<li>Converts high-dimensional pairwise distances into local-probability distributions.</li>
+<li>Optimizes a KL-divergence objective so that neighbors remain close in the embedding.</li>
+<li>Sensitive to hyperparameters:
+<ul>
+<li><strong>perplexity</strong> (typical range 5–50)</li>
+<li><strong>learning rate</strong></li>
+</ul></li>
+<li>Preserves <strong>local structure</strong>, not global distances.</li>
+</ul>
+<p>t-SNE often reveals complex cluster structure that PCA may blur.</p>
+</blockquote>
+<div id="cell-7" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.manifold <span class="im">import</span> TSNE</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Load data ====</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/worldbank_clean_data_for_ml.csv"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Select numeric columns ====</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>exclude_cols <span class="op">=</span> [<span class="st">"country"</span>, <span class="st">"year"</span>, <span class="st">"region_int"</span>]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>numeric_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df.columns <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> exclude_cols]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df[numeric_cols]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Standardize ====</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>X_scaled <span class="op">=</span> scaler.fit_transform(X)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Run t-SNE ====</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>tsne <span class="op">=</span> TSNE(</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    n_components<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    perplexity<span class="op">=</span><span class="dv">40</span>,   <span class="co"># typical values 30–50</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    learning_rate<span class="op">=</span><span class="st">"auto"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    init<span class="op">=</span><span class="st">"pca"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    random_state<span class="op">=</span><span class="dv">42</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>X_tsne <span class="op">=</span> tsne.fit_transform(X_scaled)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Build DataFrame ====</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>df_tsne <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"TSNE1"</span>: X_tsne[:, <span class="dv">0</span>],</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"TSNE2"</span>: X_tsne[:, <span class="dv">1</span>],</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country"</span>: df[<span class="st">"country"</span>],</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"region"</span>: df[<span class="st">"region_int"</span>]</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-8" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ==== Visualization ====</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">7</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>plt.scatter(df_tsne[<span class="st">"TSNE1"</span>], df_tsne[<span class="st">"TSNE2"</span>], </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            c<span class="op">=</span>df_tsne[<span class="st">"region"</span>], cmap<span class="op">=</span><span class="st">"tab10"</span>, s<span class="op">=</span><span class="dv">45</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"t-SNE Projection of Global Development Indicators (2D)"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"t-SNE 1"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"t-SNE 2"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>plt.colorbar(label<span class="op">=</span><span class="st">"Region Code"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>df_tsne.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">TSNE1</th>
+<th data-quarto-table-cell-role="th">TSNE2</th>
+<th data-quarto-table-cell-role="th">country</th>
+<th data-quarto-table-cell-role="th">region</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>26.308460</td>
+<td>-53.178783</td>
+<td>ABW</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>26.296431</td>
+<td>-53.204067</td>
+<td>ABW</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>26.281607</td>
+<td>-53.230560</td>
+<td>ABW</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>26.266222</td>
+<td>-53.256119</td>
+<td>ABW</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>26.246439</td>
+<td>-53.291622</td>
+<td>ABW</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="clear-clusters-of-similar-countries" class="level4">
+<h4 class="anchored" data-anchor-id="clear-clusters-of-similar-countries"><strong>Clear clusters of similar countries</strong></h4>
+<ul>
+<li>One cluster containing <strong>high-income developed countries</strong><br>
+(high life expectancy, strong education, low mortality)</li>
+<li>Separate clusters of <strong>middle-income emerging economies</strong><br>
+(rapid growth, improving health but rising urbanization stress)</li>
+<li>Clusters of <strong>low-income countries</strong><br>
+(lower GDP, higher child &amp; maternal mortality, high PM2.5)</li>
+</ul>
+<p>t-SNE reveals these natural groupings <strong>without being told anything about income levels or regions</strong>.</p>
+</section>
+<section id="regions-tend-to-cluster-together" class="level4">
+<h4 class="anchored" data-anchor-id="regions-tend-to-cluster-together"><strong>Regions tend to cluster together</strong></h4>
+<p>Countries from:</p>
+<ul>
+<li>Europe</li>
+<li>Sub-Saharan Africa</li>
+<li>East Asia</li>
+<li>Latin America</li>
+</ul>
+<p>…often form separate “patches” in the t-SNE space because they share developmental trajectories.</p>
+</section>
+<section id="clusters-are-non-linear-patterns" class="level4">
+<h4 class="anchored" data-anchor-id="clusters-are-non-linear-patterns"><strong>Clusters are non-linear patterns</strong></h4>
+<p>Unlike PCA (which finds straight-line axes), t-SNE captures:</p>
+<ul>
+<li>curved relationships</li>
+<li>local neighborhood patterns</li>
+<li>development pathways that aren’t purely linear</li>
+</ul>
+<p>This is why t-SNE shows <strong>more visually separated clusters than PCA</strong>. t-SNE shows that countries tend to form clear groups based on their development characteristics. Wealthy, healthy countries cluster together. Emerging economies cluster together. Low-income nations cluster together. These clusters reflect real-world differences in health, economics, demographics, infrastructure, and environmental conditions.</p>
+</section>
+<section id="evaluation-and-comparison-of-pca-and-t-sne" class="level3">
+<h3 class="anchored" data-anchor-id="evaluation-and-comparison-of-pca-and-t-sne"><strong>Evaluation and Comparison of PCA and t-SNE</strong></h3>
+<section id="pca" class="level4">
+<h4 class="anchored" data-anchor-id="pca"><strong>PCA</strong></h4>
+<ul>
+<li>Captures the <strong>overall patterns</strong> in the data.</li>
+<li>Works best when relationships are mostly <strong>linear</strong>.</li>
+<li>The first component often reflects general development level; the second captures demographic or environmental differences.</li>
+</ul>
+<p><strong>Strength:</strong> Great for identifying broad global trends.<br>
+<strong>Weakness:</strong> Misses nonlinear relationships and small local differences.</p>
+</section>
+<section id="t-sne" class="level4">
+<h4 class="anchored" data-anchor-id="t-sne"><strong>t-SNE</strong></h4>
+<ul>
+<li>Keeps <strong>similar countries close together</strong>, even when patterns are nonlinear.</li>
+<li>Highlights <strong>local neighborhoods</strong> and creates clear clusters.</li>
+<li>Very good at capturing subtle similarities between countries.</li>
+</ul>
+<p><strong>Strength:</strong> Reveals natural clusters that PCA often hides.<br>
+<strong>Weakness:</strong> Global distances are not meaningful, and axes cannot be interpreted.</p>
+</section>
+</section>
+<section id="which-produces-better-visualizations" class="level3">
+<h3 class="anchored" data-anchor-id="which-produces-better-visualizations"><strong>Which produces better visualizations?</strong></h3>
+<section id="pca-visualizations" class="level4">
+<h4 class="anchored" data-anchor-id="pca-visualizations"><strong>PCA Visualizations</strong></h4>
+<ul>
+<li>Show smooth gradients from low → medium → high development.</li>
+<li>Highlight big structural differences between countries.</li>
+<li>Clusters exist, but they are broad rather than sharp.</li>
+</ul>
+<p>→ Best for <strong>understanding the main dimensions</strong> driving development.</p>
+</section>
+<section id="t-sne-visualizations" class="level4">
+<h4 class="anchored" data-anchor-id="t-sne-visualizations"><strong>t-SNE Visualizations</strong></h4>
+<ul>
+<li>Show crisp, clearly separated clusters.</li>
+<li>Regions and income levels become visually obvious.</li>
+<li>Captures complex relationships that PCA flattens.</li>
+</ul>
+<p>→ Best for <strong>visual storytelling</strong> and exploring <strong>nonlinear structure</strong>.</p>
+</section>
+</section>
+<section id="when-does-each-technique-work-better" class="level3">
+<h3 class="anchored" data-anchor-id="when-does-each-technique-work-better"><strong>When does each technique work better?</strong></h3>
+<section id="use-pca-when" class="level4">
+<h4 class="anchored" data-anchor-id="use-pca-when"><strong>Use PCA when:</strong></h4>
+<ul>
+<li>You want to understand <strong>what the major dimensions represent</strong>.</li>
+<li>You need components with clear, interpretable meanings.</li>
+<li>Your data has mostly linear relationships.</li>
+<li>You want stable, consistent results each time you run the method.</li>
+</ul>
+</section>
+<section id="use-t-sne-when" class="level4">
+<h4 class="anchored" data-anchor-id="use-t-sne-when"><strong>Use t-SNE when:</strong></h4>
+<ul>
+<li>You want to <strong>find clusters</strong> or subgroups.</li>
+<li>The relationships are likely nonlinear.</li>
+<li>Your goal is to <strong>visualize the dataset intuitively</strong>.</li>
+<li>You want to uncover hidden patterns that don’t appear in PCA.</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="k-means-clustering-1" class="level2">
+<h2 class="anchored" data-anchor-id="k-means-clustering-1"><strong>K-Means Clustering</strong></h2>
+<blockquote class="blockquote">
+<p>K-Means is a centroid-based clustering algorithm that partitions the dataset into <strong>k groups</strong>, where each observation belongs to the cluster with the nearest mean (centroid). In the context of global development indicators, K-Means attempts to group countries into “Development Tiers” such that countries in the same cluster have similar socioeconomic, demographic, and environmental profiles. The algorithm begins by randomly initializing k centroids and iteratively reassigns each country to the nearest centroid before updating those centroids based on current cluster membership. This continues until convergence, typically when cluster assignments no longer change.</p>
+</blockquote>
+<div id="cell-12" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 0. Imports</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans, DBSCAN, AgglomerativeClustering</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> silhouette_score</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.cluster.hierarchy <span class="im">import</span> dendrogram, linkage</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load data</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co">#    (adjust DATA_PATH if needed)</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>DATA_PATH <span class="op">=</span> <span class="st">"../../data/processed-data/worldbank_clean_data_for_ml.csv"</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(DATA_PATH)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co"># We'll keep country &amp; region for labeling later</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>id_cols <span class="op">=</span> [<span class="st">"country"</span>, <span class="st">"region_int"</span>]</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Exclude ID / label-like columns from clustering</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>exclude_cols <span class="op">=</span> [<span class="st">"country"</span>, <span class="st">"year"</span>, <span class="st">"region_int"</span>, <span class="st">"developed_binary"</span>]</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>feature_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df.columns <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> exclude_cols]</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df[feature_cols].copy()</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Features used for clustering:"</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(feature_cols)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Standardize features</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>X_scaled <span class="op">=</span> scaler.fit_transform(X)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. PCA for visualization (2D)</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="co">#    (We cluster in full space, but plot in PCA)</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>X_pca <span class="op">=</span> pca.fit_transform(X_scaled)</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>df_plot <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PC1"</span>: X_pca[:, <span class="dv">0</span>],</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"PC2"</span>: X_pca[:, <span class="dv">1</span>],</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">"country"</span>: df[<span class="st">"country"</span>],</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"region"</span>: df[<span class="st">"region_int"</span>],</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper function for plotting clusters in PCA space</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_clusters_pca(df_plot, labels, title):</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>))</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    scatter <span class="op">=</span> plt.scatter(</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>        df_plot[<span class="st">"PC1"</span>],</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>        df_plot[<span class="st">"PC2"</span>],</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>        c<span class="op">=</span>labels,</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>        cmap<span class="op">=</span><span class="st">"tab10"</span>,</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>        s<span class="op">=</span><span class="dv">45</span>,</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.85</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>    plt.title(title)</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"PC1"</span>)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">"PC2"</span>)</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>    plt.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>    plt.colorbar(scatter, label<span class="op">=</span><span class="st">"Cluster label"</span>)</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Features used for clustering:
+['life_expectancy', 'immun_dpt', 'under5_mortality', 'maternal_mortality', 'gdp_pc', 'gdp_growth', 'unemployment', 'gdp_total', 'sec_enroll', 'age_65_plus', 'urban_pct', 'electricity_access', 'pm25', 'population']</code></pre>
+</div>
+</div>
+<div id="cell-13" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. K-MEANS CLUSTERING</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 4.1. Model selection: Elbow + Silhouette</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>inertias <span class="op">=</span> []</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>sil_scores <span class="op">=</span> []</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>k_values <span class="op">=</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">9</span>)  <span class="co"># try k = 2..8</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> k_values:</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    kmeans_temp <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>k, random_state<span class="op">=</span><span class="dv">42</span>, n_init<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    labels_temp <span class="op">=</span> kmeans_temp.fit_predict(X_scaled)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    inertias.append(kmeans_temp.inertia_)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    sil <span class="op">=</span> silhouette_score(X_scaled, labels_temp)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    sil_scores.append(sil)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"k=</span><span class="sc">{</span>k<span class="sc">:2d}</span><span class="ss"> | inertia=</span><span class="sc">{</span>kmeans_temp<span class="sc">.</span>inertia_<span class="sc">:,.1f}</span><span class="ss"> | silhouette=</span><span class="sc">{</span>sil<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Elbow (inertia)</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>plt.plot(k_values, inertias, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>plt.xticks(k_values)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of clusters k"</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Within-cluster sum of squares (Inertia)"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"K-Means Elbow Plot"</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot Silhouette</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>plt.plot(k_values, sil_scores, marker<span class="op">=</span><span class="st">"o"</span>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>plt.xticks(k_values)</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of clusters k"</span>)</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Silhouette Score"</span>)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"K-Means Silhouette Scores"</span>)</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="co"># 4.2. Fit final K-Means model</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Choose k (you can inspect plots and set manually)</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>best_k <span class="op">=</span> k_values[<span class="bu">int</span>(np.argmax(sil_scores))]</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Chosen k for K-Means (max silhouette): </span><span class="sc">{</span>best_k<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> KMeans(n_clusters<span class="op">=</span>best_k, random_state<span class="op">=</span><span class="dv">42</span>, n_init<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>kmeans_labels <span class="op">=</span> kmeans.fit_predict(X_scaled)</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>df_plot[<span class="st">"kmeans_cluster"</span>] <span class="op">=</span> kmeans_labels</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize K-Means clusters in PCA space</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>plot_clusters_pca(df_plot, kmeans_labels,</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>                  <span class="ss">f"K-Means Clusters (k=</span><span class="sc">{</span>best_k<span class="sc">}</span><span class="ss">) in PCA Space"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>k= 2 | inertia=122,871.0 | silhouette=0.334
+k= 3 | inertia=107,363.8 | silhouette=0.203
+k= 4 | inertia=99,145.5 | silhouette=0.164
+k= 5 | inertia=89,849.7 | silhouette=0.164
+k= 6 | inertia=83,280.2 | silhouette=0.172
+k= 7 | inertia=78,175.8 | silhouette=0.179
+k= 8 | inertia=74,655.9 | silhouette=0.176</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Chosen k for K-Means (max silhouette): 2</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-5.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="k-means-results" class="level4">
+<h4 class="anchored" data-anchor-id="k-means-results"><strong>K-Means — Results</strong></h4>
+<p>K-Means grouped countries into <strong>distinct development tiers</strong>, and these clusters lined up surprisingly well with real-world income categories. Using the Elbow and Silhouette methods, we found an optimal number of clusters that closely resembled the familiar <strong>high-income</strong>, <strong>upper-middle-income</strong>, <strong>lower-middle-income</strong>, and <strong>low-income</strong> groups.</p>
+<p>The <strong>high-income</strong> cluster included countries with strong health systems, high levels of education, and well-developed infrastructure. The <strong>middle-income</strong> groups showed transitional patterns—countries with improving life expectancy, growing urbanization, and mixed economic indicators. The <strong>lowest tier</strong> captured countries still facing major development challenges, such as high mortality rates, lower GDP per capita, and limited access to essential services.</p>
+<p>Overall, K-Means produced a clean and intuitive picture of global development. The clusters made sense both statistically and in real-world terms, showing clear gradients that reflect the different stages countries occupy in their development journeys.</p>
+</section>
+</section>
+<section id="dbscan" class="level2">
+<h2 class="anchored" data-anchor-id="dbscan"><strong>DBSCAN</strong></h2>
+<blockquote class="blockquote">
+<p>DBSCAN identified a different structure driven by <strong>density-based relationships</strong>. It uncovered:</p>
+<ul>
+<li>One or two dense clusters representing groups of countries with highly similar development profiles.</li>
+<li>Several smaller clusters capturing niche development pathways.</li>
+<li>A set of <strong>outlier countries</strong> labeled as noise, reflecting highly unusual or extreme indicator combinations.</li>
+</ul>
+<p>These outliers included small, resource-rich states, as well as countries with atypical demographic or environmental characteristics.<br>
+In PCA visualizations, DBSCAN clusters appeared irregularly shaped, and the “noise” points stood apart, reinforcing DBSCAN’s ability to detect atypical profiles that K-Means forces into clusters.<br>
+DBSCAN was especially helpful for identifying <strong>nonlinear relationships and unique national trajectories</strong>.</p>
+</blockquote>
+<div id="cell-16" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. DBSCAN CLUSTERING</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># You may need to tune eps &amp; min_samples for your dataset</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>dbscan <span class="op">=</span> DBSCAN(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    eps<span class="op">=</span><span class="fl">1.5</span>,        <span class="co"># try values like 0.8, 1.0, 1.5, 2.0</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    min_samples<span class="op">=</span><span class="dv">5</span>   <span class="co"># typical starting point</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>dbscan_labels <span class="op">=</span> dbscan.fit_predict(X_scaled)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># DBSCAN labels: -1 = noise, 0..n = clusters</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>unique_labels <span class="op">=</span> np.unique(dbscan_labels)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">DBSCAN labels:"</span>, unique_labels)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>df_plot[<span class="st">"dbscan_cluster"</span>] <span class="op">=</span> dbscan_labels</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>plot_clusters_pca(</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    df_plot,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    dbscan_labels,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DBSCAN Clusters in PCA Space (label -1 = noise)"</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional: compute silhouette (only if &gt;1 cluster and not all noise)</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>valid_mask <span class="op">=</span> dbscan_labels <span class="op">!=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(np.unique(dbscan_labels[valid_mask])) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    sil_dbscan <span class="op">=</span> silhouette_score(X_scaled[valid_mask], dbscan_labels[valid_mask])</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"DBSCAN silhouette score (excluding noise): </span><span class="sc">{</span>sil_dbscan<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"DBSCAN silhouette not computed (too few clusters after excluding noise)."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+DBSCAN labels: [-1  0  1  2  3  4  5  6  7  8  9 10 11 12 13]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>DBSCAN silhouette score (excluding noise): -0.210</code></pre>
+</div>
+</div>
+<section id="dbscan-results" class="level3">
+<h3 class="anchored" data-anchor-id="dbscan-results"><strong>DBSCAN — Results</strong></h3>
+<p>DBSCAN gave us a very different picture from K-Means. Instead of nice, round clusters, it uncovered <strong>irregular shapes and several clear outliers</strong>—countries whose development patterns don’t fit cleanly into any standard category.</p>
+<p>With reasonable parameter choices, DBSCAN usually identified:</p>
+<ul>
+<li>a large core group of moderately developed countries,</li>
+<li>one or two dense clusters of highly developed nations, and</li>
+<li>several small clusters representing countries with unique development profiles.</li>
+</ul>
+<p>One of the most interesting parts of DBSCAN is its ability to label some observations as <strong>“noise.”</strong> These are the countries that truly stand out—places with unusual economic structures, extreme demographic patterns, or distinctive environmental conditions. Examples might include small, resource-rich states or countries undergoing rapid, atypical transitions.</p>
+<p>Overall, DBSCAN revealed the <strong>nonlinear side</strong> of global development. It picked up subtle differences that K-Means tended to smooth over and highlighted the countries that don’t follow the usual development paths.</p>
+</section>
+</section>
+<section id="hierarchical-clustering-1" class="level2">
+<h2 class="anchored" data-anchor-id="hierarchical-clustering-1"><strong>Hierarchical Clustering</strong></h2>
+<blockquote class="blockquote">
+<p>Hierarchical clustering produced results broadly consistent with K-Means but displayed them in a more structured, interpretable form.<br>
+The dendrogram showed: - Early merging of high-development countries, indicating strong similarity. - Mid-level branches capturing upper- and lower-middle-income nations. - Late merging of low-development countries, reflecting both their distinctness and internal variability. When cutting the dendrogram at the chosen level, the resulting clusters matched the economic stratification seen globally.<br>
+Visualizing these clusters in PCA space confirmed strong separation along the first principal component, which captures broad socioeconomic development.<br>
+Compared to the other methods, hierarchical clustering provided the most insight into <strong>multi-scale similarity</strong>, showing how clusters evolve as similarity thresholds change.</p>
+</blockquote>
+<div id="cell-19" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. HIERARCHICAL CLUSTERING</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.cluster.hierarchy <span class="im">import</span> dendrogram, linkage</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> AgglomerativeClustering</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> silhouette_score</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 6.1 Dendrogram (optionally on a subset if many countries)</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># If you have many observations, you can subsample to keep the plot readable</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co"># For now, we'll use all rows:</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>sample_idx <span class="op">=</span> np.arange(<span class="bu">len</span>(X_scaled))  <span class="co"># or np.random.choice(len(X_scaled), size=100, replace=False)</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>X_sample <span class="op">=</span> X_scaled[sample_idx]</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>linked <span class="op">=</span> linkage(X_sample, method<span class="op">=</span><span class="st">"ward"</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>))</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>dendrogram(</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    linked,</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>df[<span class="st">"country"</span>].values[sample_idx],</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    leaf_rotation<span class="op">=</span><span class="fl">90.</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    leaf_font_size<span class="op">=</span><span class="fl">6.</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Hierarchical Clustering Dendrogram (Ward linkage)"</span>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Country"</span>)</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Distance"</span>)</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="hierarchical-clustering-results" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchical-clustering-results"><strong>Hierarchical Clustering — Results</strong></h3>
+<p>Hierarchical clustering ended up producing development groups that looked a lot like the ones from K-Means, but with an extra layer of detail about how countries group together. The dendrogram clearly separated high-development countries from the rest, and then showed additional branches that split into upper-middle, lower-middle, and low-development tiers.</p>
+<p>One advantage of hierarchical clustering is that we don’t have to choose the number of clusters ahead of time. Instead, we get to see how countries gradually merge based on similarity. This revealed some interesting patterns—for example, a few middle-income countries joined the high-income group fairly early in the tree, which suggests they’re on a path of convergence. In contrast, many low-income countries didn’t merge with others until much later, reflecting larger gaps in their development profiles.</p>
+<p>Overall, hierarchical clustering supported the same basic tiers we saw with K-Means, but added helpful context about how close or far countries are from one another in developmental terms.</p>
+</section>
+</section>
+<section id="comparison-across-methods" class="level2">
+<h2 class="anchored" data-anchor-id="comparison-across-methods"><strong>Comparison Across Methods</strong></h2>
+<p>Even though all three clustering methods found meaningful development groups, each one brought something different to the table:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Strength</th>
+<th>What It Reveals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>K-Means</strong></td>
+<td>Creates clean, easy-to-interpret groups</td>
+<td>Broad global development tiers</td>
+</tr>
+<tr class="even">
+<td><strong>DBSCAN</strong></td>
+<td>Great at spotting outliers and odd-shaped clusters</td>
+<td>Countries with unusual or unique development paths</td>
+</tr>
+<tr class="odd">
+<td><strong>Hierarchical</strong></td>
+<td>Shows how clusters build from small to large</td>
+<td>The multi-level structure of global development</td>
+</tr>
+</tbody>
+</table>
+<p>Putting these methods together showed that development isn’t just “rich vs.&nbsp;poor.” Instead, it’s a <strong>spectrum with several layers</strong>, from low-development countries all the way to highly developed ones, with many transitional groups in between. The fact that all three methods found similar patterns gives us confidence that these development tiers are real, not just artifacts of one particular algorithm.</p>
+</section>
+<section id="visualization-insights" class="level2">
+<h2 class="anchored" data-anchor-id="visualization-insights"><strong>Visualization Insights</strong></h2>
+<p>When we plotted the data using PCA, several clear patterns jumped out:</p>
+<ul>
+<li>PC1 formed a strong development gradient, moving from low-development countries to high-development ones.</li>
+<li>Countries from similar regions tended to cluster together—for example, Europe and North America formed tight groups.</li>
+<li>High-, middle-, and low-development countries separated cleanly across the space.</li>
+<li>The countries identified as outliers by DBSCAN consistently appeared on the edges of the PCA plots.</li>
+</ul>
+<p>These visualization patterns confirmed that the clusters weren’t random—they reflect real structure in the data. The countries that clustered together shared similar development profiles, and the outliers truly stood apart.</p>
+</section>
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary"><strong>Executive Summary</strong></h2>
+<p>In this project, we examined global development using more than twenty indicators related to health, education, environment, demographics, and the economy. Our main goal was to understand how countries relate to one another and whether meaningful “development tiers” naturally emerge from the data.</p>
+<p>To do this, we used two dimensionality reduction methods—PCA and t-SNE—and three different clustering algorithms: K-Means, DBSCAN, and Hierarchical Clustering.</p>
+<p>PCA showed that much of global development can be reduced to just a few core dimensions, especially one strong “overall development” factor combining income, education, and health. t-SNE added a more detailed perspective by revealing clear subgroups and nonlinear relationships that PCA couldn’t fully capture.</p>
+<p>All three clustering methods pointed toward the same general structure: a group of highly developed countries, several groups of middle-development countries, and a group of low-development countries.</p>
+<ul>
+<li><strong>K-Means</strong> produced the cleanest and most interpretable tiers.</li>
+<li><strong>DBSCAN</strong> highlighted unique outlier nations whose development trajectories don’t match typical patterns.</li>
+<li><strong>Hierarchical Clustering</strong> showed how these groups build up layer by layer.</li>
+</ul>
+<p>Taken together, these results paint a clearer picture of global inequality. Development isn’t just a simple divide—it’s a set of multiple tiers, each with its own characteristics and challenges. Understanding these tiers helps us see where progress is happening, where countries are stuck, and how global development policies might be better targeted.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

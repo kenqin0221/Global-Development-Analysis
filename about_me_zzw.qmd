@@ -1,0 +1,77 @@
+---
+title: "About Me — Zizheng Wang"
+---
+
+![](assets/zzw_photo.png){width="260"}
+
+# 👋 About Me
+
+I am a machine learning researcher and data scientist with expertise in AI/ML systems, computer vision, and large language models. I am currently pursuing a **Master of Science in Data Science and Analytics (AI/ML Centric) at Georgetown University**, building upon my foundation from **Northeastern University's Data Analytics Engineering** program and my **B.S. in Mathematics from UW-Madison**.
+
+My background combines **cutting-edge research in vision-language models**, **production ML system deployment**, and **cross-disciplinary collaboration** across healthcare, robotics, and industrial applications. I have published research accepted as an oral presentation at **IEEE CBMI 2025** and contributed to projects at institutions including the **Chinese Academy of Sciences**, **MIT**, and **Beth Israel Deaconess Medical Center**.
+
+With experience spanning **model fine-tuning (LLaVA, Llama-2)**, **MLOps infrastructure (AWS, Airflow, Snowflake)**, and **reinforcement learning from human feedback (RLHF)**, I bridge the gap between research innovation and scalable production systems.
+
+---
+
+## 🎓 Education
+
+### Georgetown University — Washington, DC
+
+**M.S. in Data Science and Analytics (AI/ML Centric)**  
+*Sep 2025 – May 2027*
+
+Focus Areas: Advanced Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Statistical Modeling.
+
+---
+
+### Northeastern University — Boston, MA
+
+**M.S. in Data Analytics Engineering**  
+*Sep 2022 – May 2024*
+
+Key Coursework: Machine Learning, Cloud Computing, Data Engineering, Predictive Analytics, Statistical Learning.
+
+---
+
+### University of Wisconsin-Madison — Madison, WI
+
+**B.S. in Mathematics**  
+*Aug 2018 – May 2021*
+
+Foundation in Statistical Theory, Linear Algebra, Optimization, and Computational Methods.
+
+---
+
+## 📄 Publications
+
+**SeqBench: Benchmarking Sequential Narrative Generation in Text-to-Video Models**  
+Z. Wang et al. | Accepted as **oral presentation** at IEEE Content-Based Multimedia Indexing (CBMI), 2025
+
+---
+
+## 💼 Research & Professional Highlights
+
+- **Vision-Language AI**: Fine-tuned multimodal LLMs (LLaVA-1.5-7b) with LoRA for robotic action planning, achieving 17% computation reduction and 0.23 improvement in action accuracy through RLHF alignment.
+
+- **Healthcare ML**: Developed predictive models for ICU transfer optimization in collaboration with MIT and Beth Israel Deaconess Medical Center, implementing automated MLOps pipelines with Airflow and Snowflake.
+
+- **Production Systems**: Designed end-to-end ML pipelines from ETL (Python, Airflow) to deployment (AWS S3, Docker), with automated monitoring and retraining workflows.
+
+- **Industrial AI**: Built transformer-based fault detection systems for China Railway Rolling Stock Corporation, achieving 92% detection accuracy on multi-channel bearing vibration data.
+
+---
+
+## 🛠️ Technical Skills
+
+**Languages & Frameworks**: Python, SQL, R, PyTorch, TensorFlow, scikit-learn
+
+**ML/AI**: LLMs (Llama, LLaVA), Computer Vision (CLIP), RLHF, LoRA Fine-tuning
+
+**Cloud & MLOps**: AWS (S3, EC2), Snowflake, Databricks, Airflow, Docker
+
+**Data Engineering**: Apache Spark, Kafka, Hadoop, dbt
+
+**Certifications**: Databricks Certified Data Engineer Associate, Snowflake Core Certification
+
+---

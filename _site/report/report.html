@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Report – DSAN-5000: Project</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/gu-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c1fac2584b48ed01fb6e278e36375074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">DSAN-5000: Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../report/report.html" aria-current="page"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="../technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data-collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data-cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/eda/main.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/progress-log.html">
+ <span class="dropdown-text">Progress Log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM usage Log</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about_me_kq.html"> 
+<span class="menu-text">About Me Ken Qin</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about_me_zzw.html"> 
+<span class="menu-text">About Me Zizheng Wang</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-data-driven-story-of-global-development-patterns" id="toc-a-data-driven-story-of-global-development-patterns" class="nav-link active" data-scroll-target="#a-data-driven-story-of-global-development-patterns">A Data-Driven Story of Global Development Patterns</a></li>
+  <li><a href="#data-clean" id="toc-data-clean" class="nav-link" data-scroll-target="#data-clean">Data Clean</a>
+  <ul class="collapse">
+  <li><a href="#dataset-overview" id="toc-dataset-overview" class="nav-link" data-scroll-target="#dataset-overview"><strong>Dataset Overview:</strong></a></li>
+  <li><a href="#key-variables-for-ml-analysis" id="toc-key-variables-for-ml-analysis" class="nav-link" data-scroll-target="#key-variables-for-ml-analysis"><strong>Key Variables for ML Analysis:</strong></a></li>
+  <li><a href="#data-characteristics-for-ml" id="toc-data-characteristics-for-ml" class="nav-link" data-scroll-target="#data-characteristics-for-ml"><strong>Data Characteristics for ML:</strong></a></li>
+  </ul></li>
+  <li><a href="#eda" id="toc-eda" class="nav-link" data-scroll-target="#eda">EDA</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
+  </ul></li>
+  <li><a href="#unsupervised-learning-analysis-of-world-bank-development-indicators" id="toc-unsupervised-learning-analysis-of-world-bank-development-indicators" class="nav-link" data-scroll-target="#unsupervised-learning-analysis-of-world-bank-development-indicators">Unsupervised Learning Analysis of World Bank Development Indicators</a>
+  <ul class="collapse">
+  <li><a href="#introduction-to-unsupervised-learning-on-this-dataset" id="toc-introduction-to-unsupervised-learning-on-this-dataset" class="nav-link" data-scroll-target="#introduction-to-unsupervised-learning-on-this-dataset">Introduction to Unsupervised Learning on This Dataset</a></li>
+  <li><a href="#research-questions-and-model-applications" id="toc-research-questions-and-model-applications" class="nav-link" data-scroll-target="#research-questions-and-model-applications">2. Research Questions and Model Applications</a>
+  <ul class="collapse">
+  <li><a href="#pca-what-are-the-fundamental-dimensions-of-development" id="toc-pca-what-are-the-fundamental-dimensions-of-development" class="nav-link" data-scroll-target="#pca-what-are-the-fundamental-dimensions-of-development">PCA: What Are the Fundamental Dimensions of Development?</a></li>
+  <li><a href="#t-sne-how-do-countries-cluster-in-non-linear-ways" id="toc-t-sne-how-do-countries-cluster-in-non-linear-ways" class="nav-link" data-scroll-target="#t-sne-how-do-countries-cluster-in-non-linear-ways">t-SNE: How Do Countries Cluster in Non-Linear Ways?</a></li>
+  <li><a href="#k-means-how-many-development-tiers-exist" id="toc-k-means-how-many-development-tiers-exist" class="nav-link" data-scroll-target="#k-means-how-many-development-tiers-exist">K-Means: How Many Development Tiers Exist?</a></li>
+  <li><a href="#dbscan-which-countries-follow-unique-development-paths" id="toc-dbscan-which-countries-follow-unique-development-paths" class="nav-link" data-scroll-target="#dbscan-which-countries-follow-unique-development-paths">DBSCAN: Which Countries Follow Unique Development Paths?</a></li>
+  <li><a href="#hierarchical-clustering-how-does-global-similarity-structure-unfold-over-time" id="toc-hierarchical-clustering-how-does-global-similarity-structure-unfold-over-time" class="nav-link" data-scroll-target="#hierarchical-clustering-how-does-global-similarity-structure-unfold-over-time">Hierarchical Clustering: How Does Global Similarity Structure Unfold Over Time?</a></li>
+  </ul></li>
+  <li><a href="#a-story-of-performance-what-the-models-revealed-together" id="toc-a-story-of-performance-what-the-models-revealed-together" class="nav-link" data-scroll-target="#a-story-of-performance-what-the-models-revealed-together">A Story of Performance: What the Models Revealed Together</a></li>
+  </ul></li>
+  <li><a href="#supervised-learning-analysis-of-world-bank-development-indicators" id="toc-supervised-learning-analysis-of-world-bank-development-indicators" class="nav-link" data-scroll-target="#supervised-learning-analysis-of-world-bank-development-indicators">Supervised Learning Analysis of World Bank Development Indicators</a></li>
+  <li><a href="#supervised-learning-for-global-development-data" id="toc-supervised-learning-for-global-development-data" class="nav-link" data-scroll-target="#supervised-learning-for-global-development-data"><strong>Supervised Learning for Global Development Data</strong></a>
+  <ul class="collapse">
+  <li><a href="#how-each-model-answers-a-different-question" id="toc-how-each-model-answers-a-different-question" class="nav-link" data-scroll-target="#how-each-model-answers-a-different-question"><strong>How Each Model Answers a Different Question</strong></a>
+  <ul class="collapse">
+  <li><a href="#binary-classification-can-we-predict-income-level-from-health-education-and-infrastructure" id="toc-binary-classification-can-we-predict-income-level-from-health-education-and-infrastructure" class="nav-link" data-scroll-target="#binary-classification-can-we-predict-income-level-from-health-education-and-infrastructure">Binary Classification: Can We Predict Income Level from Health, Education, and Infrastructure?</a></li>
+  <li><a href="#multiclass-classification-can-developmental-profiles-reveal-geographic-region" id="toc-multiclass-classification-can-developmental-profiles-reveal-geographic-region" class="nav-link" data-scroll-target="#multiclass-classification-can-developmental-profiles-reveal-geographic-region">Multiclass Classification: Can Developmental Profiles Reveal Geographic Region?</a></li>
+  <li><a href="#regression-how-accurately-can-we-predict-life-expectancy" id="toc-regression-how-accurately-can-we-predict-life-expectancy" class="nav-link" data-scroll-target="#regression-how-accurately-can-we-predict-life-expectancy">Regression: How Accurately Can We Predict Life Expectancy?</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#supervised-learning-for-global-development-data-1" id="toc-supervised-learning-for-global-development-data-1" class="nav-link" data-scroll-target="#supervised-learning-for-global-development-data-1"><strong>Supervised Learning for Global Development Data</strong></a>
+  <ul class="collapse">
+  <li><a href="#why-random-forest-won-across-all-tasks" id="toc-why-random-forest-won-across-all-tasks" class="nav-link" data-scroll-target="#why-random-forest-won-across-all-tasks">Why Random Forest Won Across All Tasks</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
+  <li><a href="#epilogue-what-the-data-teaches-us" id="toc-epilogue-what-the-data-teaches-us" class="nav-link" data-scroll-target="#epilogue-what-the-data-teaches-us"><strong>Epilogue: What the Data Teaches Us</strong></a>
+  <ul class="collapse">
+  <li><a href="#three-big-takeaways" id="toc-three-big-takeaways" class="nav-link" data-scroll-target="#three-big-takeaways"><strong>Three Big Takeaways</strong></a></li>
+  <li><a href="#important-limitations" id="toc-important-limitations" class="nav-link" data-scroll-target="#important-limitations"><strong>Important Limitations</strong></a></li>
+  <li><a href="#a-call-to-action" id="toc-a-call-to-action" class="nav-link" data-scroll-target="#a-call-to-action"><strong>A Call to Action</strong></a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../assets/report_1.png" class="img-fluid"></p>
+<section id="a-data-driven-story-of-global-development-patterns" class="level1">
+<h1>A Data-Driven Story of Global Development Patterns</h1>
+<p>Trying to understand global development means looking at a lot of different pieces—things like income, health care, education, population trends, and even environmental conditions. On their own, each indicator only tells part of the story. But when we put them together and analyze them with modern tools, the bigger picture becomes much clearer.</p>
+<p>In our project, we used methods like PCA, t-SNE, and clustering to explore how countries compare to one another. What we found is that, even though countries differ in geography, culture, and history, they still tend to follow some consistent development patterns. These methods helped us see which countries group together, which ones stand out as outliers, and how different development “tiers” form across the world. By letting the data guide us, we can uncover relationships that aren’t immediately obvious and get a deeper understanding of the forces that shape global inequality.</p>
+</section>
+<section id="data-clean" class="level1">
+<h1>Data Clean</h1>
+<p><img src="../assets/data_clean.png" class="img-fluid"> We performed some feature selection process in the very first stage and then do some feature engineering things as well to reduce the colinearity and make the model more robust. We also analyze the kurtosis and skeness and do the log transformation to avoid the long tail effects. Then we performed the normalization by using the standard scaler to avoid the dominance for some specific features.</p>
+<section id="dataset-overview" class="level3">
+<h3 class="anchored" data-anchor-id="dataset-overview"><strong>Dataset Overview:</strong></h3>
+<p>The&nbsp;<code>worldbank_clean_data_for_ml.csv</code>&nbsp;contains&nbsp;<strong>normalized panel data</strong>&nbsp;spanning 1961–2023 across multiple countries, with 18 variables representing economic, health, demographic, and environmental dimensions.</p>
+</section>
+<section id="key-variables-for-ml-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="key-variables-for-ml-analysis"><strong>Key Variables for ML Analysis:</strong></h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable Category</th>
+<th>Specific Variables</th>
+<th>Relevance to ML Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Target Variables</strong></td>
+<td><code>life_expectancy</code>&nbsp;(regression),&nbsp;<code>developed_binary</code>&nbsp;(binary classification),&nbsp;<code>region_int</code>&nbsp;(multiclass)</td>
+<td>Supervised learning outcomes</td>
+</tr>
+<tr class="even">
+<td><strong>Economic Features</strong></td>
+<td><code>gdp_pc</code>,&nbsp;<code>gdp_growth</code>,&nbsp;<code>unemployment</code>,&nbsp;<code>gdp_total</code></td>
+<td>Dimensionality reduction input</td>
+</tr>
+<tr class="odd">
+<td><strong>Health Indicators</strong></td>
+<td><code>immun_dpt</code>,&nbsp;<code>under5_mortality</code>,&nbsp;<code>maternal_mortality</code></td>
+<td>Clustering differentiation</td>
+</tr>
+<tr class="even">
+<td><strong>Demographic/Environmental</strong></td>
+<td><code>sec_enroll</code>,&nbsp;<code>age_65_plus</code>,&nbsp;<code>urban_pct</code>,&nbsp;<code>electricity_access</code>,&nbsp;<code>pm25</code>,&nbsp;<code>population</code></td>
+<td>Feature space for all methods</td>
+</tr>
+<tr class="odd">
+<td><strong>Identifiers</strong></td>
+<td><code>country</code>,&nbsp;<code>year</code></td>
+<td>Data partitioning and validation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="data-characteristics-for-ml" class="level3">
+<h3 class="anchored" data-anchor-id="data-characteristics-for-ml"><strong>Data Characteristics for ML:</strong></h3>
+<ul>
+<li><p><strong>Normalization:</strong>&nbsp;Z-scored features ideal for distance-based methods (K-Means, DBSCAN, PCA)</p></li>
+<li><p><strong>Mixed Data Types:</strong>&nbsp;Continuous, binary, and categorical targets support diverse learning tasks</p></li>
+<li><p><strong>Time Dimension:</strong>&nbsp;Enables cross-validation with temporal splits</p></li>
+<li><p><strong>Missing Values:</strong>&nbsp;Presumed cleaned, ensuring complete-case analysis</p></li>
+<li><p><strong>Scale Variation:</strong>&nbsp;Large country and year coverage provides statistical power for complex models ### <strong>Key Features:</strong></p></li>
+<li><p><strong>Panel Structure:</strong>&nbsp;Multiple countries observed annually.</p></li>
+<li><p><strong>Global Coverage:</strong>&nbsp;Includes both developed and developing economies.</p></li>
+<li><p><strong>Normalization:</strong>&nbsp;Most variables are z-scored, allowing comparison across scales.</p></li>
+<li><p><strong>Time Range:</strong>&nbsp;Over six decades, enabling trend and structural break analysis.</p></li>
+</ul>
+</section>
+</section>
+<section id="eda" class="level1">
+<h1>EDA</h1>
+<p>In the EDA part we utilize different techniques to have an overview of the dataset. We performed univariate analysis, bivariate and multivariate analysis as well to dig out the relationship or colinearity of different features in dataset. We performed the correlation heatmap to reduce some features with high colinearity and also find out some interesting relationships between the different feature pairs.</p>
+<section id="key-findings" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings">Key findings</h3>
+<p><img src="../assets/corr_box.png" class="img-fluid"></p>
+<p>From the box plot we showed here, the developed countries and developing countries has different data distributions and the developed countries has more advancement or we can use higher quantity in most of the indicators. The most interesting indicators here is that the electricity access. The developed countries have extremely concentrated data distribution comparing with the developing countries’. This indicates that the developed countries have very powerful electricity nets so that they may have fully access across the whole country. Moreover, the bivariate analysis is quite interesting especially for the relationship between the urbanization and the PM2.5. <img src="../assets/bivariate.png" class="img-fluid"> The graphs show that the developed countries have more urbanization rate but with much lower PM2.5 in their air. This is quite surprising because the industry can have more air pollution and we usually think that the developed countries have much more air pollution than the developing countries. This suggests the developed countries may focus more on the other kinds of industry like the high tech or service dominant industries rather than the traditional ones. <img src="../assets/longrun_trends.png" class="img-fluid"> This graphs shows the development trends along with the time to show us some interesting insights of two different groups of the countries. The graphs show that although the developing countries are keep growing as expected, the GDP per capita stays the same for decades. This kind of insights show that the countries will develop the health related aspects first in terms of the lowering the mortality and bettering their infrastructure.</p>
+</section>
+</section>
+<section id="unsupervised-learning-analysis-of-world-bank-development-indicators" class="level1">
+<h1>Unsupervised Learning Analysis of World Bank Development Indicators</h1>
+<section id="introduction-to-unsupervised-learning-on-this-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-unsupervised-learning-on-this-dataset">Introduction to Unsupervised Learning on This Dataset</h2>
+<p>Unsupervised learning works differently from supervised learning. Instead of trying to predict a label or category, it looks for patterns that naturally appear in the data. For our project, this means we aren’t asking, “Which development group does each country belong to?” but rather, “Do any natural development groups exist in the first place?” This approach is especially useful for a large dataset like the World Bank Development Indicators, which includes over 13,000 country-year records from 1961 to 2023.</p>
+<p>Global development is complicated, and no single variable—like GDP or life expectancy—tells the whole story. Countries differ across dozens of dimensions, and these factors interact with each other in ways that are hard to see just by looking at raw numbers. It’s nearly impossible for us to visualize this many variables at once, which is where unsupervised learning really helps. These methods can handle high-dimensional data, uncover hidden structures, and reveal clusters or similarities that aren’t obvious at first glance.</p>
+<p>In our analysis, we use five unsupervised learning techniques, and each one helps answer a slightly different question. PCA and t-SNE reduce the data’s dimensions so we can visualize how countries relate to each other in a lower-dimensional space. K-Means, DBSCAN, and Hierarchical Clustering then group countries based on their overall patterns, helping us identify development tiers, outlier nations, and broader relationships.</p>
+<p>Together, these tools help turn a huge table of numbers into something we can actually interpret. While our supervised learning methods focus on predicting outcomes, our unsupervised methods help us understand how countries naturally organize themselves in the development landscape.</p>
+</section>
+<section id="research-questions-and-model-applications" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions-and-model-applications">2. Research Questions and Model Applications</h2>
+<section id="pca-what-are-the-fundamental-dimensions-of-development" class="level3">
+<h3 class="anchored" data-anchor-id="pca-what-are-the-fundamental-dimensions-of-development">PCA: What Are the Fundamental Dimensions of Development?</h3>
+<p><img src="../assets/pca.png" class="img-fluid"></p>
+<p>PCA helps us answer one of the biggest questions in this project: can we simplify global development into just a few key dimensions? Instead of looking at every indicator separately, PCA finds new axes—called principal components—that explain the largest patterns in the data.</p>
+<p>Each component is a weighted mix of the original features, and the first one usually captures the strongest pattern. In development data, this first component often looks like a general “level of development” axis, because GDP, life expectancy, education, and infrastructure tend to rise and fall together. The next components capture smaller but still meaningful themes, such as differences in age structure (younger vs.&nbsp;aging populations), environmental stress, or health-system performance independent of wealth.</p>
+<p>One of the biggest advantages of PCA is that it tells us how much of the total variation each component explains. If the first two components capture around 70% of the variance, that means we can visualize most of the important information in just a two-dimensional plot. When we map countries in this reduced space, clear patterns often appear: highly developed countries usually sit in one area, many Sub-Saharan African countries cluster in another, and middle-income countries spread across the middle.</p>
+<p>PCA also gives us “loadings,” which show how strongly each original variable contributes to each component. For example, if GDP, life expectancy, and electricity access all load heavily on the first component, we learn that these indicators tend to move together globally. In other words, PCA doesn’t just reduce the number of dimensions—it also helps us interpret what those dimensions actually mean.</p>
+</section>
+<section id="t-sne-how-do-countries-cluster-in-non-linear-ways" class="level3">
+<h3 class="anchored" data-anchor-id="t-sne-how-do-countries-cluster-in-non-linear-ways">t-SNE: How Do Countries Cluster in Non-Linear Ways?</h3>
+<p><img src="../assets/tsne.png" class="img-fluid"></p>
+<p>While PCA helps us understand the big-picture patterns, t-SNE focuses on the small, local relationships that linear methods sometimes miss. The main idea behind t-SNE is simple: countries that are similar in the original high-dimensional dataset should appear close together in the 2D plot. To make this happen, t-SNE stretches and reshapes the space as needed, which allows it to uncover clusters or patterns that aren’t obvious through PCA alone.</p>
+<p>The question t-SNE helps us answer is basically, “Which countries are most alike, and how do those similarities look when we put them all in one map?” The results can be eye-opening. Countries that sit next to each other geographically might end up far apart if their development paths diverged—like North vs.&nbsp;South Korea. On the other hand, countries that are very far apart can end up close together if their development profiles match—for example, Chile and Poland often show up near one another because of their similar economic transitions.</p>
+<p>t-SNE also shows whether development is better described as clear clusters or as a smooth gradient. And by focusing on local structure, it helps us see where common categories like “upper-middle income” or “high income” make sense—and where they might be oversimplifying a more continuous reality. In that way, t-SNE pairs nicely with PCA: PCA gives us the overall shape of the data, and t-SNE shows the fine details.</p>
+</section>
+<section id="k-means-how-many-development-tiers-exist" class="level3">
+<h3 class="anchored" data-anchor-id="k-means-how-many-development-tiers-exist">K-Means: How Many Development Tiers Exist?</h3>
+<p><img src="../assets/kmeans.png" class="img-fluid"></p>
+<p>K-Means directly addresses a practical question: if we grouped countries purely based on their data, how many development tiers would appear, and which countries would fall into each one?</p>
+<p>The algorithm works by dividing countries into K groups so that countries in the same group are as similar as possible. We choose the number of clusters (K), but tools like the elbow plot and silhouette score help us decide what value of K makes the most sense for the data.</p>
+<p>K-Means matters because organizations like the World Bank or UN often divide countries into categories for decision-making. Our clustering analysis gives us a way to test whether those official categories match what the data actually shows. Sometimes they line up nicely, which means the categories are meaningful. Other times, K-Means groups countries in surprising ways—for example, placing some “upper-middle income” countries closer to high-income nations, or separating countries that are officially in the same category. These differences can highlight transitional countries and point to where current classifications might need updating.</p>
+</section>
+<section id="dbscan-which-countries-follow-unique-development-paths" class="level3">
+<h3 class="anchored" data-anchor-id="dbscan-which-countries-follow-unique-development-paths">DBSCAN: Which Countries Follow Unique Development Paths?</h3>
+<p><img src="../assets/dbsan.png" class="img-fluid"></p>
+<p>DBSCAN takes a different approach than K-Means. Instead of forcing every country into a cluster, it groups together dense areas of data and treats isolated points as outliers. This is helpful because not every country fits neatly into a standard development pattern—some have unique histories, resources, or policies that set them apart.</p>
+<p>By identifying outliers, DBSCAN brings attention to interesting cases. For example, very small oil-rich states might have high incomes but different institutional or social structures compared to diversified high-income economies. Rapidly transforming countries, like China or Rwanda, may move so quickly that they don’t sit comfortably in any cluster for long. Conflict-affected countries may also display development patterns very different from peaceful nations.</p>
+<p>These outliers are often the stories worth exploring more deeply. They can be examples of remarkable success or areas where development has been particularly challenging. DBSCAN helps us recognize these unique paths instead of forcing them into categories where they don’t belong.</p>
+</section>
+<section id="hierarchical-clustering-how-does-global-similarity-structure-unfold-over-time" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchical-clustering-how-does-global-similarity-structure-unfold-over-time">Hierarchical Clustering: How Does Global Similarity Structure Unfold Over Time?</h3>
+<p><img src="../assets/hc.png" class="img-fluid"></p>
+<p>Hierarchical clustering builds a “family tree” of global development by repeatedly merging the most similar countries or clusters until everything forms one big tree. The resulting dendrogram lets us see not just which countries cluster together, but when they merge. Countries that merge early share strong similarities; countries that only meet at the top of the tree are much more different.</p>
+<p>This method lets us explore development at different levels. At a fine level, we might see Scandinavian countries joining together quickly because of their similar institutions and social models. Sub-Saharan African countries may form another branch due to shared development challenges. But hierarchical clustering can also reveal surprising relationships—like former Soviet republics clustering together despite being scattered geographically, or small island nations forming their own group because of shared environmental vulnerabilities.</p>
+<p>By cutting the dendrogram at different heights, we can decide how many clusters we want to analyze—from many small clusters to just a few large regions. This flexibility makes hierarchical clustering a great tool for understanding global patterns at multiple scales.</p>
+</section>
+</section>
+<section id="a-story-of-performance-what-the-models-revealed-together" class="level2">
+<h2 class="anchored" data-anchor-id="a-story-of-performance-what-the-models-revealed-together">A Story of Performance: What the Models Revealed Together</h2>
+<p>When we looked across all of our unsupervised learning results, a clear story began to take shape. Even though every country is unique, many of them follow a few common development paths. PCA shows us the broad global divide between countries with strong economies, institutions, and health systems, and those still working to build them. t-SNE zooms in and highlights pockets of similarity that we might not expect. K-Means turns these patterns into concrete development tiers, while DBSCAN points out the rare cases that don’t fit neatly anywhere. Hierarchical clustering then ties everything together by showing how these relationships unfold from small groups to entire regions.</p>
+<p>Together, these methods transform the World Bank data from thousands of numbers into a meaningful narrative—a world where development often follows familiar patterns but still allows for exceptions, surprises, and unique national journeys.</p>
+<hr>
+</section>
+</section>
+<section id="supervised-learning-analysis-of-world-bank-development-indicators" class="level1">
+<h1>Supervised Learning Analysis of World Bank Development Indicators</h1>
+</section>
+<section id="supervised-learning-for-global-development-data" class="level1">
+<h1><strong>Supervised Learning for Global Development Data</strong></h1>
+<p>Supervised learning works by training a model on labeled examples so it can make predictions on new, unseen data. In this part of our project, we use supervised learning to see whether development indicators can predict certain outcomes about countries. Our dataset includes more than 13,000 country-year observations from 217 nations between 1961 and 2023, covering a wide mix of economic, demographic, health, education, environmental, and infrastructure variables.</p>
+<p>We focused on three types of prediction problems that each answer a different question.</p>
+<ul>
+<li><strong>Binary classification:</strong> Can we tell whether a country is high-income or not <em>without</em> using direct economic variables like GDP?</li>
+<li><strong>Multiclass classification:</strong> Can a country’s development profile reveal which world region it belongs to?</li>
+<li><strong>Regression:</strong> Can we predict a country’s life expectancy using economic, environmental, and health indicators?</li>
+</ul>
+<p>Supervised learning is useful here because it can uncover relationships—linear or non-linear—between these features and the outcomes we care about. To make sure our results were reliable, we standardized all features, split the data into training and test sets, and used stratified sampling for classification tasks to keep class proportions balanced.</p>
+<p>For each task, we compared three different modeling approaches:</p>
+<ol type="1">
+<li><strong>Linear models</strong> (Logistic Regression and Ridge Regression), which give simple and interpretable baselines.</li>
+<li><strong>Random Forest</strong>, an ensemble method that handles non-linear interactions well.</li>
+<li><strong>Gradient Boosting</strong>, which builds models in stages to reduce errors step-by-step.</li>
+</ol>
+<p>This gave us a broad view of whether simple patterns were enough—or if we needed more flexible models to capture how development actually works.</p>
+<section id="how-each-model-answers-a-different-question" class="level2">
+<h2 class="anchored" data-anchor-id="how-each-model-answers-a-different-question"><strong>How Each Model Answers a Different Question</strong></h2>
+<section id="binary-classification-can-we-predict-income-level-from-health-education-and-infrastructure" class="level3">
+<h3 class="anchored" data-anchor-id="binary-classification-can-we-predict-income-level-from-health-education-and-infrastructure">Binary Classification: Can We Predict Income Level from Health, Education, and Infrastructure?</h3>
+<p><img src="../assets/binaryclassification.png" class="img-fluid"></p>
+<p>Our first task asked whether we could predict whether a country is “High-income” using only health, education, and infrastructure data. We intentionally left out GDP and other direct economic indicators to see whether development outcomes alone could signal national wealth.</p>
+<p>We used six features:</p>
+<ul>
+<li>DPT immunization rate</li>
+<li>Under-5 mortality</li>
+<li>Maternal mortality</li>
+<li>Secondary school enrollment</li>
+<li>Electricity access</li>
+<li>Urbanization rate</li>
+</ul>
+<p>To evaluate our models, we looked at accuracy, precision, recall, F1 score, and ROC-AUC. ROC-AUC is especially important because it measures how well the model separates high-income from non–high-income countries across all thresholds.</p>
+<p>Our Random Forest model achieved an ROC-AUC of <strong>0.9997</strong>, which is extremely close to perfect separation. In other words, health, education, and infrastructure together do a remarkably good job of predicting whether a country is high-income, even without looking at GDP.</p>
+</section>
+<section id="multiclass-classification-can-developmental-profiles-reveal-geographic-region" class="level3">
+<h3 class="anchored" data-anchor-id="multiclass-classification-can-developmental-profiles-reveal-geographic-region">Multiclass Classification: Can Developmental Profiles Reveal Geographic Region?</h3>
+<p><img src="../assets/randomforest.png" class="img-fluid"></p>
+<p>The second task examined whether countries with similar development patterns tend to fall into the same world region. We used the World Bank’s seven regional categories, which are highly imbalanced (for example, North America is only 1.4% of the dataset).</p>
+<p>Because of the imbalance, we used multiple F1 score variants—Macro, Micro, and Weighted—along with the confusion matrix to get a full picture of model performance.</p>
+<p>Our Random Forest model performed extremely well, achieving:</p>
+<ul>
+<li><strong>99.89% accuracy</strong></li>
+<li><strong>0.9982 F1-Macro</strong></li>
+</ul>
+<p>Out of 2,735 test cases, the model misclassified only <strong>three</strong>. This tells us that regions do have distinct “development signatures,” and these signatures are strong enough for a model to pick up with almost perfect accuracy.</p>
+</section>
+<section id="regression-how-accurately-can-we-predict-life-expectancy" class="level3">
+<h3 class="anchored" data-anchor-id="regression-how-accurately-can-we-predict-life-expectancy">Regression: How Accurately Can We Predict Life Expectancy?</h3>
+<p><img src="../assets/regression.png" class="img-fluid"></p>
+<p>For our third task, we switched to a continuous prediction problem: estimating a country’s life expectancy. This is one of the most important metrics in development since it reflects the combined effects of health systems, income, education, infrastructure, environment, and demographics.</p>
+<p>We evaluated regression models using RMSE, MAE, and R-squared. These metrics help us understand both the size of prediction errors and how much variation in the data the model explains.</p>
+<p>Our Random Forest regressor achieved:</p>
+<ul>
+<li><strong>R² = 0.98</strong></li>
+<li><strong>RMSE = 1.60 years</strong></li>
+<li><strong>MAE = 0.86 years</strong></li>
+</ul>
+<p>This means our model explains 98% of the variation in life expectancy and typically predicts within <strong>one year</strong>—an extremely strong result for such a complex global outcome.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="supervised-learning-for-global-development-data-1" class="level1">
+<h1><strong>Supervised Learning for Global Development Data</strong></h1>
+<section id="why-random-forest-won-across-all-tasks" class="level3">
+<h3 class="anchored" data-anchor-id="why-random-forest-won-across-all-tasks">Why Random Forest Won Across All Tasks</h3>
+<p>Across every prediction task—binary classification, multiclass classification, and regression—Random Forest consistently outperformed the other models by a wide margin.</p>
+<p>This happens because development data is fundamentally non-linear. The effect of one variable often depends on another. For example, increasing electricity access might improve life expectancy much more in countries with high education levels than in places where schooling is limited.</p>
+<p>Random Forest captures these interactions naturally by building hundreds of diverse decision trees and combining their predictions. This ensemble approach handles complexity far better than linear models, which assume straight-line relationships between features and outcomes.</p>
+<p>Feature importance results also helped us understand which indicators matter most. For life expectancy, electricity access and secondary education together contributed more than 60% of the model’s predictive power—highlighting two especially impactful levers for policy.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>In this part of our project, supervised learning gave us three major insights about global development:</p>
+<ol type="1">
+<li><strong>Income level is highly predictable (99% accuracy)</strong> even without direct economic data—health, education, and infrastructure provide strong enough signals on their own.</li>
+<li><strong>Regions are extremely distinguishable (99.8% accuracy)</strong> based solely on development indicators, showing that shared history, institutions, and geography leave measurable fingerprints.</li>
+<li><strong>Life expectancy is predictable within about one year</strong>, with electricity access and secondary education being two of the strongest drivers.</li>
+</ol>
+<p>Across all tasks, Random Forest was the top performer, confirming that development patterns are non-linear and shaped by interactions between variables rather than simple one-directional effects.</p>
+<p>Together, these results show how supervised learning can turn complex global data into clear, actionable insights—and how development indicators connect in ways that are both measurable and deeply meaningful.</p>
+<hr>
+</section>
+</section>
+<section id="epilogue-what-the-data-teaches-us" class="level1">
+<h1><strong>Epilogue: What the Data Teaches Us</strong></h1>
+<section id="three-big-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="three-big-takeaways"><strong>Three Big Takeaways</strong></h2>
+<p><strong>1. Development leaves clear signals in the data.</strong><br>
+Countries tell the truth through their health, education, and infrastructure outcomes—no matter what their GDP or political messaging says. With just a few indicators, machine learning can classify national income levels with almost 99% accuracy. The patterns are that strong.</p>
+<p><strong>2. Geography shapes development, but it doesn’t completely decide it.</strong><br>
+Countries in the same region often share similar development paths, but there are always exceptions. Some nations break away from regional trends through policy choices, social investment, or historical shifts. The few mistakes our models made were often the most interesting cases—places that refused to follow the “typical” path of their neighbors.</p>
+<p><strong>3. The recipe for longer lives is surprisingly straightforward.</strong><br>
+Two indicators consistently mattered more than anything else: <strong>electricity access and secondary education</strong>. Together, they predicted life expectancy better than a dozen other variables. If development programs focused on just these two foundations, many other outcomes would improve naturally.</p>
+</section>
+<section id="important-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="important-limitations"><strong>Important Limitations</strong></h2>
+<p>Even though our models performed extremely well, there are several things we need to keep in mind:</p>
+<ul>
+<li><strong>Correlation isn’t causation.</strong><br>
+Electricity access doesn’t magically extend lifespan—both are part of broader development systems.</li>
+<li><strong>Temporal leakage.</strong><br>
+Because countries appear in the dataset over many years, models may learn a country’s “identity” rather than just its features.</li>
+<li><strong>Missing pieces.</strong><br>
+Critical factors like governance, inequality, conflict, and cultural norms are only partially captured (or not captured at all) by World Bank indicators.</li>
+<li><strong>National averages hide inequalities.</strong><br>
+A country with a high life expectancy may still have large gaps between rural and urban populations or between different socioeconomic groups.</li>
+</ul>
+<p>These limitations remind us that even strong models don’t tell the whole story.</p>
+</section>
+<section id="a-call-to-action" class="level2">
+<h2 class="anchored" data-anchor-id="a-call-to-action"><strong>A Call to Action</strong></h2>
+<p>If we can predict a country’s income level, region, and life expectancy with almost perfect accuracy using only a few indicators, then we also know <strong>exactly which levers matter most</strong>.</p>
+<p>A clearer picture emerges:</p>
+<ul>
+<li><strong>Electrify.</strong><br>
+Access to reliable electricity is the backbone of modern economic and social development.</li>
+<li><strong>Educate.</strong><br>
+Secondary schooling changes everything—from health outcomes to long-term economic growth.</li>
+<li><strong>Protect mothers.</strong><br>
+Maternal mortality is both a warning sign and a guide; improving maternal health strengthens entire systems.</li>
+</ul>
+<p>The data gives us a roadmap. The question that remains is whether we, as a global community, will follow it.</p>
+<hr>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>World Bank. (2024). <em>World Development Indicators</em>. https://databank.worldbank.org/source/world-development-indicators</p>
+<p>Jolliffe, I. T., &amp; Cadima, J. (2016). Principal Component Analysis: A Review and Recent Developments. <em>Philosophical Transactions of the Royal Society A</em>, 374(2065), 20150202. https://doi.org/10.1098/rsta.2015.0202</p>
+<p>van der Maaten, L., &amp; Hinton, G. (2008). Visualizing Data using t-SNE. <em>Journal of Machine Learning Research</em>, 9, 2579-2605. https://jmlr.org/papers/v9/vandermaaten08a.html</p>
+<p>MacQueen, J. (1967). Some Methods for Classification and Analysis of Multivariate Observations. <em>Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability</em>, 1, 281-297.</p>
+<p>Ester, M., Kriegel, H. P., Sander, J., &amp; Xu, X. (1996). A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise. <em>Proceedings of the Second International Conference on Knowledge Discovery and Data Mining</em>, 226-231.</p>
+<p>Murtagh, F., &amp; Contreras, P. (2012). Algorithms for Hierarchical Clustering: An Overview. <em>Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery</em>, 2(1), 86-97. https://doi.org/10.1002/widm.53</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
